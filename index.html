@@ -1,33 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google Tag Manager -->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N6QJN262"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free Invitation Maker — No Watermark, No Login | FreeToolsHub</title>
-  <meta name="description" content="Create free digital invitations and greeting cards online with no watermark and no login required. Instant PNG download and WhatsApp sharing for Quinceañera, Marriage, Engagement, Housewarming, Wedding, Birthday, Christmas, New Year 2027, Baby Shower, Half-Saree, Graduation, Diwali &amp; Eid." />
-  <meta name="keywords" content="free invitation maker, invitation maker no watermark, free invite maker no login, no signup invitation creator, online invitation card maker, quinceanera invitation maker, marriage invitation card, engagement ceremony invite, housewarming invitation maker, birthday card maker, wedding invitation free, christmas greeting card, new year 2027 invite, whatsapp invitation maker, digital invitation free download" />
+  <title>Free Invitation Maker &amp; Greeting Card Generator — No Watermark, No Login | FreeToolsHub</title>
+  <meta name="description" content="Create free custom invitations and greeting cards online with no watermark and no login required. Instant high-res PNG download and WhatsApp sharing for Christmas, Quinceañera, Marriage, Engagement, Housewarming, New Year 2027, Birthdays &amp; more." />
+  <meta name="keywords" content="free invitation maker, no watermark, no login, free greeting card maker, online invitation generator, christmas card maker, quinceanera invitation, housewarming invitation, marriage invitation, engagement invitation, whatsapp invitation maker, free tools hub" />
   <meta name="robots" content="index, follow" />
-  <!-- Open Graph (for rich previews when shared on WhatsApp, Facebook, iMessage) -->
+
+  <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Free Invitation Maker — No Watermark, No Login | FreeToolsHub" />
-  <meta property="og:description" content="Design custom invitations and greeting cards in seconds. 100% free, zero watermarks, no signup required. Download crisp PNGs or share directly to WhatsApp." />
+  <meta property="og:title" content="Free Invitation Maker &amp; Greeting Card Generator — No Watermark, No Login" />
+  <meta property="og:description" content="Design beautiful invitations and greeting cards in seconds. No signup, no watermark, instant PNG download &amp; WhatsApp sharing." />
+  <meta property="og:site_name" content="FreeToolsHub" />
+
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Free Invitation Maker — No Watermark, No Login" />
-  <meta name="twitter:description" content="Create free, watermark-free invitations for Quinceañera, Marriage, Engagement, Housewarming, Weddings, Birthdays &amp; more. No login needed." />
-  <!-- Structured Data (JSON-LD) so Google understands this is a free web app -->
+  <meta name="twitter:title" content="Free Invitation &amp; Greeting Card Maker — No Watermark" />
+  <meta name="twitter:description" content="100% free browser-based invitation and greeting card generator. No login, no watermark, crisp PNG export." />
+
+  <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "FreeToolsHub — Free Invitation & Greeting Card Maker",
+    "name": "FreeToolsHub Invitation & Greeting Card Maker",
     "applicationCategory": "DesignApplication",
     "operatingSystem": "All",
     "offers": {
@@ -35,1241 +32,666 @@
       "price": "0",
       "priceCurrency": "USD"
     },
-    "description": "Free online invitation and greeting card maker with no watermark and no login required. Supports Quinceañera, Marriage, Engagement, Housewarming, Wedding, Birthday, Christmas, New Year 2027, Baby Shower, Half-Saree, Graduation, Diwali, Eid, and custom cards.",
     "featureList": [
-      "100% Free",
       "No Watermarks",
       "No Login or Signup Required",
       "High-Resolution PNG Download",
-      "Direct WhatsApp & SMS Sharing",
-      "Custom Colors, Fonts, Borders & Photo Frames"
+      "WhatsApp & SMS Image Sharing",
+      "Custom Photos, Fonts, Colors & Borders"
     ]
   }
   </script>
-  <!-- Tailwind CSS -->
+
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N6QJN262"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
+  <!-- Tailwind CSS & Google Fonts -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
+
   <!-- html2canvas for High-Res PNG Export -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
   <style>
-    body {
-      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-      background-color: #f8f7f4;
-      color: #1f2937;
+    :root {
+      --c-bg: #143628;
+      --c-accent: #d4af37;
+      --c-text: #fdf8ef;
+      --c-sub: #e6d5b8;
+      --c-card-border: #d4af37;
     }
 
-    /* Hide scrollbars cleanly for horizontal occasion strip */
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #f3f4f6;
+      color: #111827;
+    }
+
+    /* Card Preview Base (shared identically with Full Preview Modal clone) */
+    #invite-card,
+    #invite-card-envelope-clone {
+      background: var(--c-bg);
+      color: var(--c-text);
+      position: relative;
+      overflow: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .font-pair-classic .card-heading { font-family: 'Great Vibes', cursive; }
+    .font-pair-classic .card-body { font-family: 'Cormorant Garamond', serif; }
+
+    .font-pair-royal .card-heading { font-family: 'Cinzel', serif; font-weight: 700; letter-spacing: 0.04em; }
+    .font-pair-royal .card-body { font-family: 'Playfair Display', serif; }
+
+    .font-pair-modern .card-heading { font-family: 'Playfair Display', serif; font-weight: 700; font-style: italic; }
+    .font-pair-modern .card-body { font-family: 'Inter', sans-serif; }
+
+    .font-pair-script .card-heading { font-family: 'Great Vibes', cursive; }
+    .font-pair-script .card-body { font-family: 'Inter', sans-serif; }
+
+    /* Border Styles */
+    .border-double-gold { border: 6px double var(--c-card-border); }
+    .border-solid-thin { border: 2px solid var(--c-card-border); }
+    .border-dashed-frame { border: 3px dashed var(--c-card-border); }
+    .border-none-frame { border: 0; }
+
+    /* Prevent cursive descender clipping on live view and PNG export */
+    #p-heading, #p-names {
+      line-height: 1.35;
+      padding-top: 6px;
+      padding-bottom: 8px;
+      overflow: visible;
+    }
+
+    /* Scrollbar for occasion strip */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Custom subtle scrollbar for editor panel */
-    .editor-scroll::-webkit-scrollbar { width: 6px; }
-    .editor-scroll::-webkit-scrollbar-track { background: transparent; }
-    .editor-scroll::-webkit-scrollbar-thumb { background: #d6d3d1; border-radius: 9999px; }
-
-    /* 5:7 Portrait Card Aspect Ratio */
-    .card-aspect {
-      aspect-ratio: 5 / 7;
+    /* Full Preview Modal Pop-in Animation */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(16px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
     }
-
-    /* Prevent cursive descender clipping during live preview and html2canvas export */
-    #p-heading {
-      line-height: 1.32 !important;
-      padding: 0.12em 0.18em;
-      overflow: visible !important;
-    }
-    #p-names {
-      line-height: 1.35 !important;
-      padding: 0.08em 0.15em;
-      overflow: visible !important;
-    }
-    #invite-card,
-    #card-frame {
-      box-sizing: border-box;
-    }
-
-    /* Photo frame shapes */
-    .photo-shape-arch { border-radius: 9999px 9999px 14px 14px; }
-    .photo-shape-circle { border-radius: 9999px; }
-    .photo-shape-rounded { border-radius: 18px; }
-
-    /* Card CSS Variables (dynamically updated by theme presets & custom color pickers) */
-    #invite-card,
-    #invite-card-envelope-clone {
-      --c-bg: linear-gradient(155deg, #0b132b 0%, #162447 55%, #0f1a36 100%);
-      --c-text: #f8f4e8;
-      --c-muted: #cbd5e1;
-      --c-accent: #e5c158;
-      --c-accent-soft: rgba(229, 193, 88, 0.14);
-      --c-border: #d4af37;
-      background: var(--c-bg);
-      color: var(--c-text);
-    }
-
-    /* Subtle shimmer overlay */
-    @keyframes cardShimmer {
-      0% { transform: translateX(-130%) skewX(-18deg); opacity: 0; }
-      30% { opacity: 0.35; }
-      60% { opacity: 0.35; }
-      100% { transform: translateX(170%) skewX(-18deg); opacity: 0; }
-    }
-    .shimmer-on::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      width: 50%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
-      animation: cardShimmer 5s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    /* Envelope Reveal Modal Animations */
-    @keyframes envelopeFlapOpen {
-      0% { transform: rotateX(0deg); opacity: 1; }
-      70% { transform: rotateX(160deg); opacity: 0.85; }
-      100% { transform: rotateX(180deg); opacity: 0; }
-    }
-    @keyframes cardRiseIn {
-      0% { opacity: 0; transform: translateY(50px) scale(0.92); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .animate-flap {
-      transform-origin: top center;
-      animation: envelopeFlapOpen 0.85s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-    }
-    .animate-card-rise {
-      animation: cardRiseIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .animate-pop-in {
+      animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Toast Notification (No alert() anywhere) -->
-  <div id="toast" class="fixed bottom-5 right-5 z-[120] hidden items-center gap-2 rounded-2xl bg-stone-900 px-4 py-3 text-sm font-medium text-white shadow-xl">
-    <span id="toast-icon">✨</span>
-    <span id="toast-text">Done</span>
-  </div>
-
-  <!-- Top Navigation / Umbrella Hub Header -->
-  <header class="sticky top-0 z-30 border-b border-stone-200/80 bg-white/90 backdrop-blur-md">
-    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-      <!-- Brand -->
-      <div class="flex items-center gap-3">
-        <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-sm">
-          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8-4.9-3.6h6.1L12 3z" />
-          </svg>
-        </div>
-        <div>
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-base font-bold tracking-tight text-stone-900 sm:text-lg">FreeToolsHub</span>
-            <span class="hidden rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 ring-1 ring-emerald-200 sm:inline-flex">
-              100% Free • No Login • No Watermarks
-            </span>
-          </div>
-          <p class="text-[11px] text-stone-500">Multi-Occasion Invitation &amp; Greeting Card Maker</p>
-        </div>
-      </div>
-
-      <!-- Right Actions -->
+  <!-- Header -->
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
       <div class="flex items-center gap-2">
-        <button id="btn-tools-modal" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs font-semibold text-stone-700 transition hover:bg-stone-100">
-          <span>🧰</span>
-          <span class="hidden sm:inline">All Free Tools</span>
-          <span class="rounded-md bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800">Soon</span>
-        </button>
-        <button id="btn-open-envelope" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-stone-900 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-stone-800">
-          <span>✉️</span> Full Preview
-        </button>
+        <span class="text-xl font-bold tracking-tight text-indigo-700">FreeToolsHub</span>
+        <span class="hidden sm:inline-block text-xs font-medium bg-indigo-50 text-indigo-700 px-2.5 py-0.5 rounded-full">No Watermark • No Login</span>
       </div>
+      <button id="btn-full-preview" type="button" class="text-sm font-semibold px-3.5 py-1.5 rounded-lg border border-indigo-200 text-indigo-700 hover:bg-indigo-50 transition">
+        👁️ Full Preview
+      </button>
     </div>
   </header>
 
-  <!-- Occasion Selector Strip -->
-  <section class="mx-auto mt-4 w-full max-w-7xl px-4 sm:px-6">
-    <!-- Prominent Top Toggle: Greeting Card vs. Invitation -->
-    <div class="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-stone-200 bg-white p-2.5 shadow-sm sm:p-3">
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="text-xs font-bold uppercase tracking-wider text-stone-700">What are you creating?</span>
-        <div class="inline-flex rounded-xl bg-stone-100 p-1">
-          <button type="button" data-mode="greeting" class="mode-btn rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition sm:text-sm">
-            💌 Greeting Card
-          </button>
-          <button type="button" data-mode="invite" class="mode-btn rounded-lg px-3.5 py-2 text-xs font-semibold text-stone-600 transition hover:text-stone-900 sm:text-sm">
-            🎉 Event Invitation
-          </button>
-        </div>
+  <!-- Main Content -->
+  <main class="max-w-6xl w-full mx-auto px-4 py-5 flex-1">
+
+    <!-- Prominent Step 1 Mode Toggle (Top) -->
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-3.5 mb-4">
+      <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider text-center mb-2">Step 1: What are you creating?</p>
+      <div class="grid grid-cols-2 gap-2 max-w-md mx-auto">
+        <button type="button" data-mode="greeting" class="mode-btn py-2.5 px-4 rounded-xl text-sm font-bold transition bg-indigo-600 text-white shadow-sm">
+          💌 Greeting Card
+        </button>
+        <button type="button" data-mode="invite" class="mode-btn py-2.5 px-4 rounded-xl text-sm font-bold transition bg-gray-100 text-gray-700 hover:bg-gray-200">
+          🎉 Event Invitation
+        </button>
       </div>
-      <span id="mode-helper-text" class="text-[11px] font-medium text-stone-500">Clean wish card (no date, time, or venue fields)</span>
     </div>
 
-    <div class="mb-2 flex items-center justify-between">
-      <span class="text-xs font-semibold uppercase tracking-wider text-stone-500">Choose an Occasion</span>
-      <span class="text-[11px] text-stone-400">Auto-fills wording, theme &amp; accent</span>
+    <!-- Step 2 Occasion Strip (Christmas first) -->
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-3.5 mb-5">
+      <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 px-1">Step 2: Choose an Occasion (or Custom)</p>
+      <div id="occasion-strip" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        <!-- Populated by JS -->
+      </div>
     </div>
-    <div id="occasion-strip" class="no-scrollbar flex gap-2 overflow-x-auto pb-2">
-      <!-- Populated via JavaScript -->
-    </div>
-  </section>
 
-  <!-- Main Editor + Live Preview Workspace -->
-  <main class="mx-auto grid w-full max-w-7xl flex-1 grid-cols-1 gap-6 px-4 py-4 lg:grid-cols-12 lg:gap-8 sm:px-6">
+    <!-- Editor + Preview Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-    <!-- LEFT: Control Panel -->
-    <section class="order-2 lg:order-1 lg:col-span-6">
-      <div class="rounded-3xl border border-stone-200/80 bg-white p-4 shadow-sm sm:p-6">
-        <!-- Panel Header -->
-        <div class="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-stone-100 pb-4">
+      <!-- Left: Editor Panel -->
+      <section class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-gray-200 p-5 space-y-5">
+        <h2 class="text-base font-bold text-gray-900">Customize Your Card</h2>
+
+        <!-- Text Fields -->
+        <div class="space-y-3">
+          <div class="grid grid-cols-4 gap-2">
+            <div>
+              <label class="block text-xs font-medium text-gray-600 mb-1">Emoji</label>
+              <input id="in-emoji" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-center text-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+            </div>
+            <div class="col-span-3">
+              <label class="block text-xs font-medium text-gray-600 mb-1">Eyebrow / Top Line</label>
+              <input id="in-eyebrow" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+            </div>
+          </div>
+
           <div>
-            <h1 class="text-base font-bold text-stone-900 sm:text-lg">Customize Your Card</h1>
-            <p class="text-xs text-stone-500">Updates live • Everything stays privately in your browser</p>
+            <label class="block text-xs font-medium text-gray-600 mb-1">Main Title / Heading</label>
+            <input id="in-heading" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-gray-600 mb-1">Name(s) / Family / Subtitle</label>
+            <input id="in-names" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-gray-600 mb-1">Personal Message</label>
+            <textarea id="in-message" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none"></textarea>
+          </div>
+
+          <!-- Event Details (Hidden in Greeting Card mode) -->
+          <div id="event-fields" class="hidden space-y-3 pt-2 border-t border-gray-100">
+            <p class="text-xs font-semibold text-indigo-700 uppercase tracking-wider">Event Details</p>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-medium text-gray-600 mb-1">Date</label>
+                <input id="in-date" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-gray-600 mb-1">Time</label>
+                <input id="in-time" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-600 mb-1">Venue / Location</label>
+              <input id="in-venue" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-gray-600 mb-1">RSVP / Contact</label>
+              <input id="in-rsvp" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-gray-600 mb-1">Footer Line</label>
+            <input id="in-footer" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
           </div>
         </div>
 
-        <div class="editor-scroll space-y-6 lg:max-h-[calc(100vh-14rem)] lg:overflow-y-auto lg:pr-2">
+        <!-- Optional Photo Upload -->
+        <div class="pt-3 border-t border-gray-100 space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-semibold text-gray-700">Optional Photo</label>
+            <button type="button" id="btn-remove-photo" class="hidden text-xs text-red-600 hover:underline">Remove</button>
+          </div>
+          <input id="in-photo" type="file" accept="image/*" class="block w-full text-xs text-gray-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100" />
+          <div class="flex gap-2">
+            <button type="button" data-shape="rounded-full" class="shape-btn flex-1 py-1.5 text-xs rounded-lg border border-indigo-500 bg-indigo-50 text-indigo-700 font-medium">Circle</button>
+            <button type="button" data-shape="rounded-t-full rounded-b-lg" class="shape-btn flex-1 py-1.5 text-xs rounded-lg border border-gray-200 text-gray-600">Arch</button>
+            <button type="button" data-shape="rounded-xl" class="shape-btn flex-1 py-1.5 text-xs rounded-lg border border-gray-200 text-gray-600">Rounded</button>
+          </div>
+        </div>
 
-          <!-- Curated Themes + Custom Color Pickers -->
+        <!-- Size Sliders -->
+        <div class="pt-3 border-t border-gray-100 space-y-3">
+          <p class="text-xs font-semibold text-gray-700">Text &amp; Icon Sizes</p>
           <div>
-            <div class="mb-2 flex items-center justify-between">
-              <label class="text-xs font-semibold uppercase tracking-wider text-stone-500">Color Theme</label>
-              <button id="btn-toggle-shimmer" type="button" class="text-[11px] font-semibold text-indigo-600 hover:text-indigo-700">
-                ✨ Shimmer: <span id="shimmer-status">On</span>
-              </button>
+            <div class="flex justify-between text-xs text-gray-600 mb-1">
+              <span>Top Emoji Size</span>
+              <span id="val-emoji-size">36px</span>
             </div>
-            <div id="theme-grid" class="grid grid-cols-2 gap-2 sm:grid-cols-3">
-              <!-- Populated by JS -->
+            <input id="in-emoji-size" type="range" min="18" max="72" value="36" class="w-full accent-indigo-600" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs text-gray-600 mb-1">
+              <span>Title Size</span>
+              <span id="val-heading-size">44px</span>
             </div>
-            <!-- Custom color override -->
-            <div class="mt-3 flex flex-wrap items-center gap-4 rounded-xl border border-stone-200/80 bg-stone-50/70 px-3 py-2 text-xs">
-              <span class="font-medium text-stone-600">Custom Colors:</span>
-              <label class="flex cursor-pointer items-center gap-1.5">
-                <input id="custom-bg-color" type="color" value="#162447" class="h-6 w-6 cursor-pointer rounded border-0 bg-transparent p-0" />
-                <span class="text-stone-600">Background</span>
-              </label>
-              <label class="flex cursor-pointer items-center gap-1.5">
-                <input id="custom-accent-color" type="color" value="#e5c158" class="h-6 w-6 cursor-pointer rounded border-0 bg-transparent p-0" />
-                <span class="text-stone-600">Accent / Border</span>
-              </label>
-              <label class="flex cursor-pointer items-center gap-1.5">
-                <input id="custom-text-color" type="color" value="#f8f4e8" class="h-6 w-6 cursor-pointer rounded border-0 bg-transparent p-0" />
-                <span class="text-stone-600">Text</span>
-              </label>
+            <input id="in-heading-size" type="range" min="26" max="68" value="44" class="w-full accent-indigo-600" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs text-gray-600 mb-1">
+              <span>Name / Subtitle Size</span>
+              <span id="val-names-size">22px</span>
             </div>
+            <input id="in-names-size" type="range" min="14" max="38" value="22" class="w-full accent-indigo-600" />
+          </div>
+        </div>
+
+        <!-- Style Controls -->
+        <div class="pt-3 border-t border-gray-100 space-y-3">
+          <p class="text-xs font-semibold text-gray-700">Theme Colors</p>
+          <div id="theme-swatches" class="grid grid-cols-3 gap-2">
+            <!-- Populated by JS -->
+          </div>
+          <div class="grid grid-cols-3 gap-2 pt-1">
+            <label class="text-[11px] text-gray-500 flex flex-col gap-1">Background
+              <input id="in-color-bg" type="color" value="#143628" class="w-full h-8 rounded cursor-pointer border border-gray-200" />
+            </label>
+            <label class="text-[11px] text-gray-500 flex flex-col gap-1">Accent
+              <input id="in-color-accent" type="color" value="#d4af37" class="w-full h-8 rounded cursor-pointer border border-gray-200" />
+            </label>
+            <label class="text-[11px] text-gray-500 flex flex-col gap-1">Text
+              <input id="in-color-text" type="color" value="#fdf8ef" class="w-full h-8 rounded cursor-pointer border border-gray-200" />
+            </label>
           </div>
 
-          <!-- Typography Pairing & Border Style -->
-          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div class="grid grid-cols-2 gap-2 pt-2">
             <div>
-              <label for="select-font" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-stone-500">Typography Pairing</label>
-              <select id="select-font" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2.5 text-sm text-stone-800 outline-none focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-100">
-                <option value="script-serif">Elegant Script + Serif</option>
-                <option value="classic-serif">Classic Serif (Cinzel + Playfair)</option>
-                <option value="modern-sans">Modern Sans (Jakarta + Inter)</option>
-                <option value="festive-playful">Festive Playful (Poppins + Script)</option>
+              <label class="block text-xs font-medium text-gray-600 mb-1">Font Pairing</label>
+              <select id="in-font" class="w-full px-2.5 py-2 border border-gray-300 rounded-lg text-xs">
+                <option value="font-pair-classic">Classic Script</option>
+                <option value="font-pair-royal">Royal Serif</option>
+                <option value="font-pair-modern">Modern Clean</option>
+                <option value="font-pair-script">Script + Sans</option>
               </select>
             </div>
             <div>
-              <label for="select-border" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-stone-500">Border / Frame Style</label>
-              <select id="select-border" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2.5 text-sm text-stone-800 outline-none focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-100">
-                <option value="ornate">Ornate Corner Accents</option>
-                <option value="double">Double Gold Line</option>
-                <option value="minimal">Minimal Clean</option>
-                <option value="festive">Festive Stars &amp; Confetti</option>
+              <label class="block text-xs font-medium text-gray-600 mb-1">Border Style</label>
+              <select id="in-border" class="w-full px-2.5 py-2 border border-gray-300 rounded-lg text-xs">
+                <option value="border-double-gold">Double Frame</option>
+                <option value="border-solid-thin">Thin Solid</option>
+                <option value="border-dashed-frame">Dashed</option>
+                <option value="border-none-frame">No Border</option>
               </select>
             </div>
           </div>
-
-          <!-- Free-Form Text Size & Layout Controls -->
-          <div class="grid grid-cols-1 gap-4 rounded-2xl border border-stone-200/80 bg-stone-50/70 p-3.5 sm:grid-cols-2">
-            <div>
-              <div class="mb-1 flex items-center justify-between text-xs">
-                <label for="range-heading-size" class="font-semibold text-stone-700">Title Size</label>
-                <span id="val-heading-size" class="font-mono text-[11px] text-stone-500">40px</span>
-              </div>
-              <input id="range-heading-size" type="range" min="20" max="58" value="40" class="w-full accent-indigo-600" />
-            </div>
-            <div>
-              <div class="mb-1 flex items-center justify-between text-xs">
-                <label for="range-names-size" class="font-semibold text-stone-700">Name / Subtitle Size</label>
-                <span id="val-names-size" class="font-mono text-[11px] text-stone-500">16px</span>
-              </div>
-              <input id="range-names-size" type="range" min="12" max="32" value="16" class="w-full accent-indigo-600" />
-            </div>
-          </div>
-
-          <!-- Client-Side Photo Upload -->
-          <div class="rounded-2xl border border-stone-200 bg-stone-50/70 p-3.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <input id="toggle-photo" type="checkbox" class="h-4 w-4 rounded border-stone-300 text-indigo-600 focus:ring-indigo-500" />
-                <label for="toggle-photo" class="text-xs font-semibold text-stone-800 sm:text-sm">Add Optional Photo Frame</label>
-              </div>
-              <div id="photo-shape-bar" class="hidden items-center gap-1">
-                <button type="button" data-shape="arch" class="shape-btn rounded-lg bg-indigo-600 px-2 py-1 text-[11px] font-semibold text-white">Arch</button>
-                <button type="button" data-shape="circle" class="shape-btn rounded-lg bg-white px-2 py-1 text-[11px] font-medium text-stone-600 ring-1 ring-stone-200">Circle</button>
-                <button type="button" data-shape="rounded" class="shape-btn rounded-lg bg-white px-2 py-1 text-[11px] font-medium text-stone-600 ring-1 ring-stone-200">Square</button>
-              </div>
-            </div>
-            <div id="photo-dropzone" class="mt-3 hidden flex-wrap items-center justify-between gap-2 rounded-xl border border-dashed border-stone-300 bg-white px-3 py-2.5">
-              <div class="flex items-center gap-2">
-                <label class="cursor-pointer rounded-lg bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100">
-                  Upload Photo
-                  <input id="input-photo" type="file" accept="image/*" class="hidden" />
-                </label>
-                <span class="text-[11px] text-stone-500">or drag &amp; drop here</span>
-              </div>
-              <button id="btn-remove-photo" type="button" class="text-xs font-medium text-stone-500 hover:text-rose-600">Remove</button>
-            </div>
-          </div>
-
-          <!-- Text Input Fields -->
-          <div class="space-y-3.5">
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div>
-                <label for="f-eyebrow" class="mb-1 block text-xs font-medium text-stone-600">Top Eyebrow / Tagline</label>
-                <input id="f-eyebrow" type="text" class="w-full rounded-xl border border-stone-200 px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" />
-              </div>
-              <div>
-                <label for="f-emoji" class="mb-1 block text-xs font-medium text-stone-600">Top Icon / Emoji</label>
-                <input id="f-emoji" type="text" maxlength="6" class="w-full rounded-xl border border-stone-200 px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" />
-              </div>
-            </div>
-
-            <div>
-              <label for="f-heading" class="mb-1 block text-xs font-medium text-stone-600">Main Heading / Occasion Title</label>
-              <input id="f-heading" type="text" class="w-full rounded-xl border border-stone-200 px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" />
-            </div>
-
-            <div>
-              <label for="f-names" class="mb-1 block text-xs font-medium text-stone-600">Honoree / Guest / Family Name(s)</label>
-              <input id="f-names" type="text" class="w-full rounded-xl border border-stone-200 px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" />
-            </div>
-
-            <div>
-              <label for="f-subtitle" class="mb-1 block text-xs font-medium text-stone-600">Subtitle / Personal Message</label>
-              <textarea id="f-subtitle" rows="2" class="w-full rounded-xl border border-stone-200 px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"></textarea>
-            </div>
-
-            <!-- Invite-only Fields (hidden in Greeting Card mode) -->
-            <div id="invite-only-fields" class="hidden space-y-3.5 rounded-2xl border border-stone-100 bg-stone-50/50 p-3.5">
-              <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div>
-                  <label for="f-date" class="mb-1 block text-xs font-medium text-stone-600">Date</label>
-                  <input id="f-date" type="text" class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" />
-                </div>
-                <div>
-                  <label for="f-time" class="mb-1 block text-xs font-medium text-stone-600">Time</label>
-                  <input id="f-time" type="text" class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" />
-                </div>
-              </div>
-              <div>
-                <label for="f-venue" class="mb-1 block text-xs font-medium text-stone-600">Venue / Address</label>
-                <input id="f-venue" type="text" class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" />
-              </div>
-              <div>
-                <label for="f-rsvp" class="mb-1 block text-xs font-medium text-stone-600">RSVP / Contact Note</label>
-                <input id="f-rsvp" type="text" class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" />
-              </div>
-            </div>
-
-            <div>
-              <label for="f-footer" class="mb-1 block text-xs font-medium text-stone-600">Footer Note</label>
-              <input id="f-footer" type="text" class="w-full rounded-xl border border-stone-200 px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" />
-            </div>
-          </div>
-
-          <div class="flex justify-end pt-2">
-            <button id="btn-reset" type="button" class="rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2 text-xs font-semibold text-stone-600 transition hover:bg-stone-100 hover:text-stone-900">
-              ↺ Reset to Occasion Defaults
-            </button>
-          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- RIGHT: Sticky Live 5:7 Portrait Card Preview -->
-    <section class="order-1 flex flex-col items-center lg:order-2 lg:col-span-6 lg:sticky lg:top-20 lg:self-start">
-      <div class="w-full max-w-[440px]">
-        <div class="mb-2 flex items-center justify-between px-1 text-xs font-medium text-stone-500">
-          <span id="preview-mode-label">Live Preview • 5:7 Greeting Card</span>
-          <span id="preview-theme-pill" class="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-semibold text-stone-700 shadow-sm ring-1 ring-stone-200">Crimson Holiday</span>
-        </div>
+      <!-- Right: Live Preview + Share Actions -->
+      <section class="lg:col-span-7 flex flex-col items-center gap-4 lg:sticky lg:top-20">
 
-        <!-- THE CARD (Exported cleanly at high resolution via html2canvas) -->
-        <div id="invite-card" class="card-aspect shimmer-on relative w-full overflow-hidden rounded-2xl p-5 shadow-2xl transition-all duration-300 sm:p-6">
-          <!-- Inner Frame Layer -->
-          <div id="card-frame" class="relative flex h-full w-full flex-col items-center justify-between rounded-xl border-2 px-5 py-6 text-center" style="border-color: var(--c-border);">
+        <!-- Exportable Card Container -->
+        <div id="invite-card" class="w-full max-w-[460px] rounded-2xl shadow-xl p-6 font-pair-classic">
+          <div id="card-inner-border" class="border-double-gold p-6 sm:p-8 flex flex-col items-center text-center min-h-[540px] justify-between gap-4">
 
-            <!-- Ornate Corner SVG Accents (visible in 'ornate' frame mode) -->
-            <div id="frame-ornate-layer" class="pointer-events-none absolute inset-0">
-              <svg class="absolute left-2 top-2 h-8 w-8 opacity-85" style="color: var(--c-accent);" viewBox="0 0 40 40" fill="none">
-                <path d="M4 32V10C4 6.686 6.686 4 10 4H32" stroke="currentColor" stroke-width="1.8"/>
-                <circle cx="10" cy="10" r="2.2" fill="currentColor"/>
-              </svg>
-              <svg class="absolute right-2 top-2 h-8 w-8 -scale-x-100 opacity-85" style="color: var(--c-accent);" viewBox="0 0 40 40" fill="none">
-                <path d="M4 32V10C4 6.686 6.686 4 10 4H32" stroke="currentColor" stroke-width="1.8"/>
-                <circle cx="10" cy="10" r="2.2" fill="currentColor"/>
-              </svg>
-              <svg class="absolute bottom-2 left-2 h-8 w-8 -scale-y-100 opacity-85" style="color: var(--c-accent);" viewBox="0 0 40 40" fill="none">
-                <path d="M4 32V10C4 6.686 6.686 4 10 4H32" stroke="currentColor" stroke-width="1.8"/>
-                <circle cx="10" cy="10" r="2.2" fill="currentColor"/>
-              </svg>
-              <svg class="absolute bottom-2 right-2 h-8 w-8 -scale-x-100 -scale-y-100 opacity-85" style="color: var(--c-accent);" viewBox="0 0 40 40" fill="none">
-                <path d="M4 32V10C4 6.686 6.686 4 10 4H32" stroke="currentColor" stroke-width="1.8"/>
-                <circle cx="10" cy="10" r="2.2" fill="currentColor"/>
-              </svg>
+            <div class="w-full flex flex-col items-center gap-2">
+              <div id="p-emoji" style="font-size: 36px; line-height: 1.2;">🎄</div>
+              <p id="p-eyebrow" class="card-body text-xs uppercase tracking-[0.22em]" style="color: var(--c-accent);">Season's Greetings</p>
+              <h1 id="p-heading" class="card-heading w-full" style="font-size: 44px; color: var(--c-accent);">Merry Christmas</h1>
+              <p id="p-names" class="card-body font-semibold w-full" style="font-size: 22px; color: var(--c-text);">The Martinez Family</p>
             </div>
 
-            <!-- Double-line inset (visible in 'double' frame mode) -->
-            <div id="frame-double-layer" class="pointer-events-none absolute inset-1.5 hidden rounded-lg border" style="border-color: var(--c-accent);"></div>
-
-            <!-- Festive Stars/Confetti layer (visible in 'festive' frame mode) -->
-            <div id="frame-festive-layer" class="pointer-events-none absolute inset-0 hidden overflow-hidden">
-              <span class="absolute left-5 top-5 text-sm opacity-80" style="color: var(--c-accent);">✦</span>
-              <span class="absolute right-6 top-8 text-xs opacity-75" style="color: var(--c-accent);">★</span>
-              <span class="absolute left-8 top-24 text-[10px] opacity-60" style="color: var(--c-accent);">✧</span>
-              <span class="absolute right-5 bottom-24 text-sm opacity-80" style="color: var(--c-accent);">✦</span>
-              <span class="absolute left-6 bottom-12 text-xs opacity-70" style="color: var(--c-accent);">★</span>
-              <span class="absolute right-10 bottom-6 text-[10px] opacity-75" style="color: var(--c-accent);">✧</span>
+            <!-- Photo Slot -->
+            <div id="p-photo-wrap" class="hidden my-1">
+              <img id="p-photo" src="" alt="Card photo" class="w-36 h-36 object-cover rounded-full border-2" style="border-color: var(--c-accent);" />
             </div>
 
-            <!-- Card Top: Emoji + Eyebrow -->
-            <div class="relative z-10 flex flex-col items-center">
-              <div id="p-emoji" class="mb-1 text-2xl leading-none">👑</div>
-              <p id="p-eyebrow" class="text-[10px] font-semibold uppercase tracking-[0.26em]" style="color: var(--c-accent);">
-                You Are Invited
-              </p>
+            <!-- Message -->
+            <p id="p-message" class="card-body text-base sm:text-lg leading-relaxed max-w-sm whitespace-pre-line" style="color: var(--c-sub);">
+              Wishing you warmth, laughter, and joy this holiday season!
+            </p>
+
+            <!-- Event Details Box (Invite Mode Only) -->
+            <div id="p-event-box" class="hidden w-full border-y py-3 my-1 space-y-1 card-body text-sm" style="border-color: var(--c-accent);">
+              <p id="p-date-time" class="font-bold tracking-wide" style="color: var(--c-text);"></p>
+              <p id="p-venue" style="color: var(--c-sub);"></p>
+              <p id="p-rsvp" class="text-xs italic pt-1" style="color: var(--c-accent);"></p>
             </div>
 
-            <!-- Card Center: Photo + Main Heading + Names + Subtitle -->
-            <div class="relative z-10 my-1 flex w-full flex-col items-center">
-              <!-- Optional Photo -->
-              <div id="p-photo-wrap" class="mb-2.5 hidden border-2 p-1 shadow-md" style="border-color: var(--c-accent); background: rgba(255,255,255,0.2);">
-                <div id="p-photo-inner" class="photo-shape-arch h-24 w-20 overflow-hidden bg-black/10 sm:h-28 sm:w-24">
-                  <img id="p-photo-img" src="https://placehold.co/300x360/e2e8f0/475569?text=Photo" alt="Card photo" class="h-full w-full object-cover object-top" />
-                </div>
-              </div>
-
-              <h2 id="p-heading" class="leading-tight" style="font-family: 'Great Vibes', cursive; font-size: 40px; color: var(--c-text);">
-                Mis Quince Años
-              </h2>
-
-              <p id="p-names" class="mt-1 font-semibold tracking-wide" style="font-size: 16px; color: var(--c-accent);">
-                Sofia Valentina Morales
-              </p>
-
-              <!-- Divider -->
-              <div class="my-2.5 flex w-1/2 items-center justify-center gap-2">
-                <span class="h-px flex-1 opacity-60" style="background: var(--c-accent);"></span>
-                <span class="text-[9px]" style="color: var(--c-accent);">◆</span>
-                <span class="h-px flex-1 opacity-60" style="background: var(--c-accent);"></span>
-              </div>
-
-              <p id="p-subtitle" class="max-w-[92%] text-xs leading-relaxed sm:text-[13px]" style="color: var(--c-muted);">
-                Please join us as we celebrate this unforgettable milestone.
-              </p>
-            </div>
-
-            <!-- Card Event Details Box (hidden in Greeting Card mode) -->
-            <div id="p-details-box" class="hidden relative z-10 w-full space-y-1.5 rounded-xl px-3 py-2.5" style="background: var(--c-accent-soft);">
-              <p id="p-date" class="text-xs font-bold uppercase tracking-[0.14em]" style="color: var(--c-text);">
-                Saturday, October 24, 2026
-              </p>
-              <p id="p-time" class="text-[11px] font-medium" style="color: var(--c-accent);">
-                4:00 PM Ceremony • 6:30 PM Reception
-              </p>
-              <p id="p-venue" class="pt-0.5 text-[11px] leading-snug" style="color: var(--c-muted);">
-                The Grand Rose Ballroom, Austin, TX
-              </p>
-              <p id="p-rsvp" class="text-[10px] font-semibold uppercase tracking-[0.12em]" style="color: var(--c-text);">
-                RSVP: By Oct 1 • (512) 555-0194
-              </p>
-            </div>
-
-            <!-- Card Footer -->
-            <p id="p-footer" class="relative z-10 pt-1 text-[10px] italic tracking-wide opacity-90" style="color: var(--c-muted);">
-              With love from our family
+            <!-- Footer -->
+            <p id="p-footer" class="card-body text-xs uppercase tracking-[0.18em] pt-2" style="color: var(--c-accent);">
+              Peace, Love &amp; Holiday Cheer
             </p>
           </div>
         </div>
 
-        <!-- Output & Sharing Buttons -->
-        <div class="mt-4 space-y-2.5">
-          <!-- Primary: Web Share API (Image + Text together on mobile; downloads PNG + copies text on desktop) -->
-          <button id="btn-share-card" type="button" class="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 px-4 py-3.5 text-sm font-bold text-white shadow-md shadow-emerald-200 transition hover:from-emerald-700 hover:to-teal-700 active:scale-[0.99]">
-            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
-            </svg>
-            Share Card + Message
+        <!-- Action Buttons -->
+        <div class="w-full max-w-[460px] space-y-2">
+          <button id="btn-share-all" type="button" class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+            📤 Share Card + Message (WhatsApp / SMS)
           </button>
-
-          <!-- Secondary & Tertiary: Download PNG + Copy Text Only -->
-          <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-            <button id="btn-download-png" type="button" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white shadow-md shadow-indigo-200 transition hover:bg-indigo-700 active:scale-[0.99]">
-              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
-              </svg>
-              Download PNG
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btn-download-png" type="button" class="py-2.5 px-4 rounded-xl bg-gray-900 hover:bg-gray-800 text-white font-semibold text-xs transition">
+              ⬇️ Download PNG
             </button>
-            <button id="btn-copy-whatsapp" type="button" class="inline-flex items-center justify-center gap-2 rounded-2xl border border-stone-200 bg-white px-4 py-3 text-sm font-semibold text-stone-800 shadow-sm transition hover:bg-stone-50 active:scale-[0.99]">
-              <span>💬</span> Copy Text Only
+            <button id="btn-copy-text" type="button" class="py-2.5 px-4 rounded-xl bg-white hover:bg-gray-50 text-gray-800 border border-gray-300 font-semibold text-xs transition">
+              📋 Copy Text Only
             </button>
           </div>
+          <p id="status-toast" class="text-center text-xs font-medium text-emerald-700 h-4"></p>
         </div>
-        <p class="mt-2 text-center text-[11px] text-stone-400">
-          Zero watermarks • High-res 3× PNG export • Works offline
-        </p>
-      </div>
-    </section>
+
+      </section>
+    </div>
   </main>
 
-  <!-- Footer -->
-  <footer class="border-t border-stone-200 bg-white py-5 text-center text-xs text-stone-500">
-    <div class="mx-auto max-w-7xl px-4">
-      <p><strong class="text-stone-700">FreeToolsHub</strong> — 100% free, browser-based tools. No signups, no watermarks, no data uploaded.</p>
-    </div>
+  <footer class="bg-white border-t border-gray-200 py-4 text-center text-xs text-gray-500">
+    FreeToolsHub — 100% Free, No Watermark, No Login. Built for quick sharing.
   </footer>
 
-  <!-- Full-Screen Envelope Reveal Modal -->
-  <div id="envelope-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/75 p-4 backdrop-blur-sm">
-    <div class="relative flex w-full max-w-[430px] flex-col items-center">
-      <button id="btn-close-envelope" type="button" class="absolute -top-11 right-0 rounded-full bg-white/15 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-white/25">
-        Close ✕
+  <!-- Full Preview Modal -->
+  <div id="preview-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="relative w-full max-w-[460px] animate-pop-in">
+      <button id="btn-close-modal" type="button" class="absolute -top-10 right-0 text-white text-sm font-semibold bg-white/20 hover:bg-white/30 px-3 py-1 rounded-full">
+        ✕ Close Preview
       </button>
-      <!-- Animated envelope flap -->
-      <div id="envelope-flap" class="pointer-events-none absolute -top-2 z-20 h-24 w-full rounded-t-2xl border border-amber-200/40 bg-gradient-to-b from-amber-100/90 to-stone-200/80 shadow-lg"></div>
-      <div id="envelope-card-slot" class="w-full"></div>
-      <p class="mt-4 text-xs text-white/75">Press Esc or click outside to return to editor</p>
-    </div>
-  </div>
-
-  <!-- "All Free Tools (Coming Soon)" Umbrella Hub Modal -->
-  <div id="tools-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/60 p-4 backdrop-blur-sm">
-    <div class="w-full max-w-lg rounded-3xl bg-white p-6 shadow-2xl">
-      <div class="mb-4 flex items-center justify-between">
-        <div>
-          <h2 class="text-lg font-bold text-stone-900">FreeToolsHub Directory</h2>
-          <p class="text-xs text-stone-500">All 100% free, zero-login browser utilities</p>
-        </div>
-        <button id="btn-close-tools" type="button" class="rounded-xl bg-stone-100 px-3 py-1.5 text-xs font-semibold text-stone-600 hover:bg-stone-200">✕</button>
-      </div>
-      <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-        <div class="rounded-2xl border border-indigo-200 bg-indigo-50/70 p-3.5">
-          <p class="text-xs font-bold text-indigo-800">🎉 Invite &amp; Card Maker</p>
-          <p class="mt-1 text-[11px] text-indigo-700/80">13 occasions, PNG export, WhatsApp text. <strong>Live Now</strong></p>
-        </div>
-        <div class="rounded-2xl border border-stone-200 bg-stone-50 p-3.5">
-          <p class="text-xs font-bold text-stone-700">💸 Event Budget Splitter</p>
-          <p class="mt-1 text-[11px] text-stone-500">Split Quinceañera, wedding &amp; party costs. Coming soon.</p>
-        </div>
-        <div class="rounded-2xl border border-stone-200 bg-stone-50 p-3.5">
-          <p class="text-xs font-bold text-stone-700">🍽️ Catering Quantity Calc</p>
-          <p class="mt-1 text-[11px] text-stone-500">Estimate food, drinks &amp; ice by guest count. Coming soon.</p>
-        </div>
-        <div class="rounded-2xl border border-stone-200 bg-stone-50 p-3.5">
-          <p class="text-xs font-bold text-stone-700">🧾 Invoice &amp; Receipt Maker</p>
-          <p class="mt-1 text-[11px] text-stone-500">Clean PDF receipts with no signup. Coming soon.</p>
-        </div>
-      </div>
+      <div id="modal-card-slot"></div>
     </div>
   </div>
 
   <script>
-    /* =====================================================================
-       1. CURATED THEMES (6 Rich Luxury & Festive Themes)
-    ===================================================================== */
-    const THEMES = [
-      {
-        id: 'royal-gold',
-        name: 'Royal Gold & Midnight',
-        swatch: 'linear-gradient(135deg, #0b132b, #e5c158)',
-        bgHex: '#162447',
-        accentHex: '#e5c158',
-        textHex: '#f8f4e8',
-        vars: {
-          '--c-bg': 'linear-gradient(155deg, #0b132b 0%, #162447 55%, #0f1a36 100%)',
-          '--c-text': '#f8f4e8',
-          '--c-muted': '#cbd5e1',
-          '--c-accent': '#e5c158',
-          '--c-accent-soft': 'rgba(229, 193, 88, 0.14)',
-          '--c-border': '#d4af37'
-        }
-      },
-      {
-        id: 'emerald-champagne',
-        name: 'Emerald & Champagne',
-        swatch: 'linear-gradient(135deg, #0e3b2e, #e5cfa3)',
-        bgHex: '#134e3e',
-        accentHex: '#e5cfa3',
-        textHex: '#faf6ee',
-        vars: {
-          '--c-bg': 'linear-gradient(155deg, #0a2e24 0%, #134e3e 55%, #0a2820 100%)',
-          '--c-text': '#faf6ee',
-          '--c-muted': '#cde0d9',
-          '--c-accent': '#e5cfa3',
-          '--c-accent-soft': 'rgba(229, 207, 163, 0.14)',
-          '--c-border': '#d7bc83'
-        }
-      },
-      {
-        id: 'blush-rose',
-        name: 'Blush Rose & Gold',
-        swatch: 'linear-gradient(135deg, #fce7ea, #b76e79)',
-        bgHex: '#fae6e8',
-        accentHex: '#b76e79',
-        textHex: '#4a262b',
-        vars: {
-          '--c-bg': 'linear-gradient(155deg, #fff8f9 0%, #fae4e7 55%, #f4d3d8 100%)',
-          '--c-text': '#4a262b',
-          '--c-muted': '#7d5056',
-          '--c-accent': '#b76e79',
-          '--c-accent-soft': 'rgba(183, 110, 121, 0.14)',
-          '--c-border': '#c98891'
-        }
-      },
-      {
-        id: 'crimson-holiday',
-        name: 'Crimson Holiday',
-        swatch: 'linear-gradient(135deg, #7f1d1d, #f5d07a)',
-        bgHex: '#7f1d1d',
-        accentHex: '#f5d07a',
-        textHex: '#fffaf0',
-        vars: {
-          '--c-bg': 'linear-gradient(155deg, #5c1014 0%, #8a1c22 55%, #4f0e12 100%)',
-          '--c-text': '#fffaf0',
-          '--c-muted': '#f3d6d8',
-          '--c-accent': '#f5d07a',
-          '--c-accent-soft': 'rgba(245, 208, 122, 0.15)',
-          '--c-border': '#e2b95b'
-        }
-      },
-      {
-        id: 'winter-frost',
-        name: 'Winter Frost Blue',
-        swatch: 'linear-gradient(135deg, #e0f2fe, #2563eb)',
-        bgHex: '#e8f4fc',
-        accentHex: '#1d4ed8',
-        textHex: '#0f2942',
-        vars: {
-          '--c-bg': 'linear-gradient(155deg, #f8fcff 0%, #e1f0fa 55%, #cee5f7 100%)',
-          '--c-text': '#0f2942',
-          '--c-muted': '#3f6282',
-          '--c-accent': '#1d4ed8',
-          '--c-accent-soft': 'rgba(29, 78, 216, 0.10)',
-          '--c-border': '#60a5fa'
-        }
-      },
-      {
-        id: 'ivory-terracotta',
-        name: 'Warm Ivory & Terracotta',
-        swatch: 'linear-gradient(135deg, #fbf4ea, #c26543)',
-        bgHex: '#fbf2e6',
-        accentHex: '#b85c38',
-        textHex: '#3d251b',
-        vars: {
-          '--c-bg': 'linear-gradient(155deg, #fffcf8 0%, #f8ede0 55%, #f0dcc8 100%)',
-          '--c-text': '#3d251b',
-          '--c-muted': '#7a5241',
-          '--c-accent': '#b85c38',
-          '--c-accent-soft': 'rgba(184, 92, 56, 0.12)',
-          '--c-border': '#c97b5b'
-        }
-      }
-    ];
-
-    /* =====================================================================
-       2. OCCASION PRESETS
-    ===================================================================== */
     const OCCASIONS = [
       {
-        id: 'christmas',
-        label: 'Christmas',
-        emoji: '🎄',
-        themeId: 'crimson-holiday',
-        font: 'classic-serif',
-        border: 'festive',
-        data: {
-          eyebrow: 'Season’s Greetings',
-          heading: 'Merry Christmas',
-          names: 'The Martinez Family',
-          subtitle: 'Wishing you warmth, laughter, and joy this holiday season! Join us for cozy dinner & cocoa.',
-          date: 'Friday, December 25, 2026',
-          time: '6:00 PM Dinner & Gift Exchange',
-          venue: '214 Evergreen Lane, Denver, CO',
-          rsvp: 'RSVP by Dec 20 • Text (303) 555-0142',
-          footer: 'Peace, Love & Holiday Cheer'
-        }
+        id: 'christmas', label: 'Christmas', emoji: '🎄',
+        eyebrow: "Season's Greetings", heading: 'Merry Christmas', names: 'The Martinez Family',
+        message: 'Wishing you warmth, laughter, and joy this holiday season!',
+        date: 'Dec 25, 2026', time: '6:00 PM', venue: 'Our Family Home', rsvp: 'RSVP by Dec 20',
+        footer: 'Peace, Love & Holiday Cheer',
+        bg: '#143628', accent: '#d4af37', text: '#fdf8ef', sub: '#e6d5b8'
       },
       {
-        id: 'quinceanera',
-        label: 'Quinceañera',
-        emoji: '👑',
-        themeId: 'blush-rose',
-        font: 'script-serif',
-        border: 'ornate',
-        hasEs: true,
-        data: {
-          eyebrow: 'You Are Cordially Invited',
-          heading: 'Mis Quince Años',
-          names: 'Sofia Valentina Morales',
-          subtitle: 'With the blessing of her parents, please join us to celebrate her Quinceañera.',
-          date: 'Saturday, October 24, 2026',
-          time: '4:00 PM Ceremony • 6:30 PM Reception',
-          venue: 'The Grand Rose Ballroom, Austin, TX',
-          rsvp: 'RSVP by Oct 1 • (512) 555-0194',
-          footer: 'Formal Attire • Con mucho cariño'
-        }
+        id: 'quince', label: 'Quinceañera', emoji: '👑',
+        eyebrow: 'Celebrating 15 Years', heading: 'Mis Quince Años', names: 'Sofia Valentina Morales',
+        message: 'With joy in our hearts, we invite you to celebrate this unforgettable milestone.',
+        date: 'Saturday, June 12, 2027', time: '5:00 PM', venue: 'Grand Ballroom, Downtown', rsvp: 'RSVP: (555) 123-4567',
+        footer: 'With Love & Gratitude',
+        bg: '#3b152a', accent: '#e5c158', text: '#fff7f9', sub: '#f3d9e2'
       },
       {
-        id: 'newyear',
-        label: 'New Year 2027',
-        emoji: '🥂',
-        themeId: 'royal-gold',
-        font: 'classic-serif',
-        border: 'festive',
-        data: {
-          eyebrow: 'Cheers to 2027',
-          heading: 'Happy New Year',
-          names: 'NYE Countdown Party',
-          subtitle: 'Pop the champagne and ring in 2027 with music, drinks, and midnight fireworks!',
-          date: 'Thursday, December 31, 2026',
-          time: '8:30 PM Until Midnight & Beyond',
-          venue: 'Skyline Lounge, 880 Harbor Blvd',
-          rsvp: 'RSVP: (213) 555-0188 • Dress to Impress',
-          footer: 'Here’s to bright new beginnings'
-        }
+        id: 'newyear', label: 'New Year 2027', emoji: '✨',
+        eyebrow: 'Cheers to a Fresh Start', heading: 'Happy New Year 2027', names: 'From Our Family to Yours',
+        message: 'May the coming year bring you good health, success, and endless happiness.',
+        date: 'Dec 31, 2026', time: '8:30 PM', venue: 'Skyline Lounge', rsvp: 'RSVP by Dec 27',
+        footer: 'Here is to 2027!',
+        bg: '#0f172a', accent: '#f5c542', text: '#f8fafc', sub: '#cbd5e1'
       },
       {
-        id: 'birthday',
-        label: 'Birthday',
-        emoji: '🎂',
-        themeId: 'ivory-terracotta',
-        font: 'festive-playful',
-        border: 'festive',
-        data: {
-          eyebrow: 'Let’s Celebrate!',
-          heading: 'Happy Birthday',
-          names: 'Maya’s 30th Celebration',
-          subtitle: 'Come enjoy great food, cake, music, and unforgettable memories with friends & family.',
-          date: 'Saturday, July 18, 2027',
-          time: '5:00 PM – 10:00 PM',
-          venue: 'Sunny Terrace Patio, San Diego, CA',
-          rsvp: 'RSVP by July 10 • (619) 555-0133',
-          footer: 'Your presence is the best gift'
-        }
+        id: 'marriage', label: 'Marriage', emoji: '💍',
+        eyebrow: 'Together With Their Families', heading: 'Wedding Celebration', names: 'Ananya & Rohan',
+        message: 'Request the honor of your presence as we begin our new journey together.',
+        date: 'Sunday, Nov 15, 2026', time: '11:00 AM', venue: 'Royal Palace Hall', rsvp: 'RSVP: +1 (555) 987-6543',
+        footer: 'Your Blessings Are Our Gift',
+        bg: '#4a101d', accent: '#e6c26b', text: '#fffaf0', sub: '#f5deb3'
       },
       {
-        id: 'wedding',
-        label: 'Wedding',
-        emoji: '💍',
-        themeId: 'emerald-champagne',
-        font: 'script-serif',
-        border: 'double',
-        data: {
-          eyebrow: 'Together With Their Families',
-          heading: 'Save the Date',
-          names: 'Elena & Daniel',
-          subtitle: 'We joyfully invite you to witness and celebrate the beginning of our forever.',
-          date: 'Saturday, September 12, 2026',
-          time: '4:30 PM Ceremony • Dinner to Follow',
-          venue: 'Willow Creek Estate, Napa, CA',
-          rsvp: 'RSVP by Aug 1 • elenaanddaniel.example',
-          footer: 'Black Tie Optional • Adults Reception'
-        }
+        id: 'engagement', label: 'Engagement', emoji: '💎',
+        eyebrow: 'She Said Yes!', heading: 'Engagement Ceremony', names: 'Priya & Arjun',
+        message: 'Join us as we celebrate love, laughter, and the start of forever.',
+        date: 'Saturday, Jan 16, 2027', time: '6:30 PM', venue: 'The Garden Pavilion', rsvp: 'RSVP by Jan 10',
+        footer: 'Forever Begins Today',
+        bg: '#1e293b', accent: '#f4c6c6', text: '#ffffff', sub: '#e2e8f0'
       },
       {
-        id: 'marriage',
-        label: 'Marriage',
-        emoji: '💐',
-        themeId: 'royal-gold',
-        font: 'classic-serif',
-        border: 'ornate',
-        data: {
-          eyebrow: 'With Blessings of Our Families',
-          heading: 'Marriage Invitation',
-          names: 'Aarav & Meera',
-          subtitle: 'We warmly invite you to grace the auspicious occasion of our marriage and bless the couple.',
-          date: 'Sunday, November 15, 2026',
-          time: '9:30 AM Muhurtham • 12:00 PM Feast',
-          venue: 'Grand Heritage Hall, Edison, NJ',
-          rsvp: 'RSVP: (732) 555-0148',
-          footer: 'Your blessings are our greatest gift'
-        }
+        id: 'housewarming', label: 'Housewarming', emoji: '🏡',
+        eyebrow: 'New Home, New Memories', heading: 'Housewarming Ceremony', names: 'Rahul & Family',
+        message: 'We are thrilled to welcome you into our new home. Please join us for blessings and dinner.',
+        date: 'Sunday, Feb 7, 2027', time: '10:30 AM', venue: '742 Evergreen Terrace', rsvp: 'RSVP: (555) 234-5678',
+        footer: 'Warmth, Joy & New Beginnings',
+        bg: '#2b2118', accent: '#d8a45e', text: '#fdf6ec', sub: '#e8d6be'
       },
       {
-        id: 'engagement',
-        label: 'Engagement',
-        emoji: '💎',
-        themeId: 'blush-rose',
-        font: 'script-serif',
-        border: 'double',
-        data: {
-          eyebrow: 'She Said Yes!',
-          heading: 'Engagement Ceremony',
-          names: 'Maya & Lucas',
-          subtitle: 'Join us for ring exchange, laughter, and celebration as we begin our journey together.',
-          date: 'Saturday, February 14, 2027',
-          time: '5:00 PM Ring Ceremony • Dinner to Follow',
-          venue: 'The Garden Conservatory, Los Angeles, CA',
-          rsvp: 'RSVP by Feb 1 • (310) 555-0177',
-          footer: 'Cocktail / Festive Attire'
-        }
+        id: 'birthday', label: 'Birthday', emoji: '🎂',
+        eyebrow: 'Make a Wish', heading: 'Happy Birthday!', names: 'Maya Patel',
+        message: 'Wishing you a day filled with laughter, cake, and all your favorite things.',
+        date: 'Saturday, Mar 20, 2027', time: '4:00 PM', venue: 'Garden Courtyard Cafe', rsvp: 'RSVP by Mar 15',
+        footer: 'Celebrate Big!',
+        bg: '#2e1065', accent: '#fbbf24', text: '#faf5ff', sub: '#e9d5ff'
       },
       {
-        id: 'housewarming',
-        label: 'Housewarming',
-        emoji: '🏡',
-        themeId: 'ivory-terracotta',
-        font: 'classic-serif',
-        border: 'ornate',
-        data: {
-          eyebrow: 'New Home • New Memories',
-          heading: 'Housewarming Ceremony',
-          names: 'Rahul & Family',
-          subtitle: 'Please join us to bless our new home and share warm food, laughter, and good company.',
-          date: 'Sunday, January 24, 2027',
-          time: '10:30 AM Puja • 12:30 PM Lunch',
-          venue: '412 Maplewood Drive, Bellflower, CA',
-          rsvp: 'RSVP: (562) 555-0192',
-          footer: 'Your presence warms our home'
-        }
+        id: 'wedding', label: 'Wedding', emoji: '🕊️',
+        eyebrow: 'Save the Date', heading: 'We Are Getting Married', names: 'Claire & Daniel',
+        message: 'With love and joy, we invite you to share in our wedding celebration.',
+        date: 'Saturday, Aug 14, 2027', time: '4:30 PM', venue: 'Sunset Vineyard Estate', rsvp: 'RSVP online by Jul 1',
+        footer: 'Love Always',
+        bg: '#fdfbf7', accent: '#9a7b4f', text: '#2c241b', sub: '#5c4d3c'
       },
       {
-        id: 'baby',
-        label: 'Baby Shower',
-        emoji: '🍼',
-        themeId: 'winter-frost',
-        font: 'script-serif',
-        border: 'ornate',
-        data: {
-          eyebrow: 'A Little Miracle Is On The Way',
-          heading: 'Baby Shower',
-          names: 'Honoring Jessica & Mark',
-          subtitle: 'Join us for brunch, games, and sweet wishes as we welcome our newest bundle of joy.',
-          date: 'Sunday, May 16, 2027',
-          time: '11:00 AM – 2:30 PM',
-          venue: 'Garden Tea Room, Seattle, WA',
-          rsvp: 'RSVP by May 5 • (206) 555-0171',
-          footer: 'Registry details available upon RSVP'
-        }
+        id: 'babyshower', label: 'Baby Shower', emoji: '🍼',
+        eyebrow: 'A Little Miracle', heading: 'Oh Baby!', names: 'Honoring Elena & Mark',
+        message: 'Join us in showering the parents-to-be with love before their little one arrives.',
+        date: 'Sunday, Apr 11, 2027', time: '2:00 PM', venue: 'Willow Tea Room', rsvp: 'RSVP by Apr 1',
+        footer: 'Sweet Beginnings',
+        bg: '#f0fdf4', accent: '#4d7c6f', text: '#1f2937', sub: '#4b5563'
       },
       {
-        id: 'halfsaree',
-        label: 'Half-Saree / Cultural',
-        emoji: '🪷',
-        themeId: 'ivory-terracotta',
-        font: 'classic-serif',
-        border: 'ornate',
-        data: {
-          eyebrow: 'With Blessings of Elders',
-          heading: 'Half-Saree Ceremony',
-          names: 'Ananya Krishnan',
-          subtitle: 'We warmly invite your family to bless our daughter on her auspicious milestone celebration.',
-          date: 'Sunday, August 9, 2026',
-          time: '10:30 AM Ceremony • 12:30 PM Lunch',
-          venue: 'Sri Ganesh Cultural Hall, San Jose, CA',
-          rsvp: 'RSVP: Krishnan Family • (408) 555-0129',
-          footer: 'Traditional Attire Encouraged'
-        }
+        id: 'cultural', label: 'Half-Saree / Cultural', emoji: '🪔',
+        eyebrow: 'Traditional Celebration', heading: 'Half-Saree Function', names: 'Kavya Nair',
+        message: 'Cordially inviting you and your family to bless our daughter on this auspicious occasion.',
+        date: 'Sunday, May 23, 2027', time: '9:30 AM', venue: 'Community Cultural Center', rsvp: 'RSVP: (555) 765-4321',
+        footer: 'With Warm Regards',
+        bg: '#3f1219', accent: '#f5b727', text: '#fff8eb', sub: '#f3dcb3'
       },
       {
-        id: 'graduation',
-        label: 'Graduation',
-        emoji: '🎓',
-        themeId: 'royal-gold',
-        font: 'classic-serif',
-        border: 'double',
-        data: {
-          eyebrow: 'Class of 2027',
-          heading: 'She Did It!',
-          names: 'Priya Nair, B.S.',
-          subtitle: 'Celebrate years of hard work, late nights, and this proud new chapter ahead.',
-          date: 'Saturday, May 29, 2027',
-          time: '3:00 PM Open House Party',
-          venue: '540 Oakridge Court, Chicago, IL',
-          rsvp: 'RSVP by May 20 • (312) 555-0165',
-          footer: 'Congratulations Graduate!'
-        }
+        id: 'graduation', label: 'Graduation', emoji: '🎓',
+        eyebrow: 'Class of 2027', heading: 'Congratulations!', names: 'Jordan Lee',
+        message: 'So proud of everything you have achieved. Wishing you a bright future ahead!',
+        date: 'Friday, May 28, 2027', time: '5:30 PM', venue: 'Oakwood Pavilion', rsvp: 'RSVP by May 20',
+        footer: 'The Best Is Yet to Come',
+        bg: '#111827', accent: '#60a5fa', text: '#f9fafb', sub: '#d1d5db'
       },
       {
-        id: 'diwali',
-        label: 'Diwali / Eid',
-        emoji: '🪔',
-        themeId: 'emerald-champagne',
-        font: 'classic-serif',
-        border: 'ornate',
-        data: {
-          eyebrow: 'Festival of Lights & Joy',
-          heading: 'Warm Festive Wishes',
-          names: 'The Patel & Rao Families',
-          subtitle: 'May this festive season bring peace, prosperity, and bright moments to your home.',
-          date: 'Sunday, November 8, 2026',
-          time: '6:30 PM Sweets, Dinner & Celebration',
-          venue: '102 Lotus Way, Fremont, CA',
-          rsvp: 'RSVP by Nov 1 • (510) 555-0190',
-          footer: 'Festive Traditional Wear Welcomed'
-        }
+        id: 'diwali', label: 'Diwali / Eid', emoji: '🪔',
+        eyebrow: 'Festival Wishes', heading: 'Joy & Blessings', names: 'From Our Family',
+        message: 'May this festive season illuminate your home with peace, prosperity, and happiness.',
+        date: 'Nov 8, 2026', time: '7:00 PM', venue: 'Our Residence', rsvp: 'Please join us for dinner',
+        footer: 'Warmest Wishes',
+        bg: '#1e1b4b', accent: '#fbbf24', text: '#fef3c7', sub: '#fde68a'
       },
       {
-        id: 'custom',
-        label: 'Custom / Blank',
-        emoji: '✨',
-        themeId: 'winter-frost',
-        font: 'modern-sans',
-        border: 'minimal',
-        data: {
-          eyebrow: 'Special Announcement',
-          heading: 'Your Custom Title',
-          names: 'Your Name / Family',
-          subtitle: 'Write your own custom invitation wording or personal greeting message right here.',
-          date: 'Month Day, Year',
-          time: 'Time of Event',
-          venue: 'Venue Name & City',
-          rsvp: 'Contact / RSVP Details',
-          footer: 'Created with FreeToolsHub'
-        }
+        id: 'custom', label: 'Custom / Blank', emoji: '🎉',
+        eyebrow: 'Special Note', heading: 'Your Title Here', names: 'Your Name / Family',
+        message: 'Write any custom invitation, greeting, announcement, or message you want.',
+        date: 'Date Here', time: 'Time Here', venue: 'Location Here', rsvp: 'RSVP Details',
+        footer: 'Custom Footer',
+        bg: '#1f2937', accent: '#d4af37', text: '#f9fafb', sub: '#d1d5db'
       }
     ];
 
-    /* =====================================================================
-       3. STATE & DOM HELPERS
-    ===================================================================== */
-    let activeOccasion = OCCASIONS[0];
-    let activeTheme = THEMES[3];
-    let cardMode = 'greeting'; // 'invite' | 'greeting'
-    let shimmerEnabled = true;
-    let customHeadingPx = 40;
-    let customNamesPx = 16;
+    const THEMES = [
+      { name: 'Evergreen & Gold', bg: '#143628', accent: '#d4af37', text: '#fdf8ef', sub: '#e6d5b8' },
+      { name: 'Classic Christmas', bg: '#7f1d1d', accent: '#f5c542', text: '#fffaf0', sub: '#fde68a' },
+      { name: 'Snowy Winter', bg: '#f8fafc', accent: '#14532d', text: '#991b1b', sub: '#334155' },
+      { name: 'Midnight Gold', bg: '#0f172a', accent: '#f5c542', text: '#f8fafc', sub: '#cbd5e1' },
+      { name: 'Royal Wine', bg: '#3b152a', accent: '#e5c158', text: '#fff7f9', sub: '#f3d9e2' },
+      { name: 'Ivory Classic', bg: '#fdfbf7', accent: '#9a7b4f', text: '#2c241b', sub: '#5c4d3c' },
+      { name: 'Sage Soft', bg: '#f0fdf4', accent: '#4d7c6f', text: '#1f2937', sub: '#4b5563' },
+      { name: 'Deep Indigo', bg: '#1e1b4b', accent: '#fbbf24', text: '#fef3c7', sub: '#fde68a' },
+      { name: 'Warm Terracotta', bg: '#4a1c15', accent: '#e6b87d', text: '#fff8f0', sub: '#f0d7c0' }
+    ];
 
-    const cardEl = document.getElementById('invite-card');
-    const toastEl = document.getElementById('toast');
-    let toastTimer = null;
+    let currentMode = 'greeting'; // Default: Greeting Card
+    let currentOccasionId = 'christmas';
 
-    function showToast(msg, icon = '✨') {
-      document.getElementById('toast-icon').textContent = icon;
-      document.getElementById('toast-text').textContent = msg;
-      toastEl.classList.remove('hidden');
-      toastEl.classList.add('flex');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toastEl.classList.add('hidden');
-        toastEl.classList.remove('flex');
-      }, 2600);
-    }
+    const el = (id) => document.getElementById(id);
 
-    function renderOccasionStrip() {
-      const strip = document.getElementById('occasion-strip');
-      strip.innerHTML = '';
-      OCCASIONS.forEach(occ => {
-        const isActive = occ.id === activeOccasion.id;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `shrink-0 inline-flex items-center gap-1.5 rounded-2xl px-3.5 py-2 text-xs font-semibold transition ${
-          isActive
-            ? 'bg-stone-900 text-white shadow-sm'
-            : 'bg-white text-stone-700 ring-1 ring-stone-200 hover:bg-stone-50'
-        }`;
-        btn.innerHTML = `<span>${occ.emoji}</span><span>${occ.label}</span>`;
-        btn.addEventListener('click', () => loadOccasion(occ.id));
-        strip.appendChild(btn);
-      });
-    }
-
-    function renderThemeGrid() {
-      const grid = document.getElementById('theme-grid');
-      grid.innerHTML = '';
-      THEMES.forEach(theme => {
-        const active = theme.id === activeTheme.id;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `flex items-center gap-2 rounded-xl border px-2.5 py-2 text-left text-xs font-medium transition ${
-          active
-            ? 'border-indigo-500 bg-indigo-50/70 text-indigo-900 ring-1 ring-indigo-300'
-            : 'border-stone-200 bg-white text-stone-700 hover:bg-stone-50'
-        }`;
-        btn.innerHTML = `
-          <span class="h-4 w-4 shrink-0 rounded-full border border-black/10" style="background:${theme.swatch}"></span>
-          <span class="truncate">${theme.name}</span>
-        `;
-        btn.addEventListener('click', () => applyTheme(theme.id));
-        grid.appendChild(btn);
-      });
-    }
-
-    function applyTheme(themeId) {
-      activeTheme = THEMES.find(t => t.id === themeId) || THEMES[0];
-      Object.entries(activeTheme.vars).forEach(([k, v]) => cardEl.style.setProperty(k, v));
-      document.getElementById('custom-bg-color').value = activeTheme.bgHex;
-      document.getElementById('custom-accent-color').value = activeTheme.accentHex;
-      document.getElementById('custom-text-color').value = activeTheme.textHex;
-      document.getElementById('preview-theme-pill').textContent = activeTheme.name;
-      renderThemeGrid();
-    }
-
-    function applyFontPairing(pair) {
-      const heading = document.getElementById('p-heading');
-      const names = document.getElementById('p-names');
-      const sub = document.getElementById('p-subtitle');
-      if (pair === 'script-serif') {
-        heading.style.fontFamily = "'Great Vibes', cursive";
-        heading.style.fontWeight = '400';
-        names.style.fontFamily = "'Playfair Display', serif";
-        sub.style.fontFamily = "'Plus Jakarta Sans', sans-serif";
-      } else if (pair === 'classic-serif') {
-        heading.style.fontFamily = "'Cinzel', serif";
-        heading.style.fontWeight = '600';
-        names.style.fontFamily = "'Playfair Display', serif";
-        sub.style.fontFamily = "'Playfair Display', serif";
-      } else if (pair === 'modern-sans') {
-        heading.style.fontFamily = "'Plus Jakarta Sans', sans-serif";
-        heading.style.fontWeight = '700';
-        names.style.fontFamily = "'Inter', sans-serif";
-        sub.style.fontFamily = "'Inter', sans-serif";
-      } else {
-        heading.style.fontFamily = "'Poppins', sans-serif";
-        heading.style.fontWeight = '700';
-        names.style.fontFamily = "'Great Vibes', cursive";
-        sub.style.fontFamily = "'Poppins', sans-serif";
-      }
-      heading.style.fontSize = `${customHeadingPx}px`;
-      names.style.fontSize = `${customNamesPx}px`;
-    }
-
-    function applyBorderStyle(style) {
-      const frame = document.getElementById('card-frame');
-      const ornate = document.getElementById('frame-ornate-layer');
-      const dbl = document.getElementById('frame-double-layer');
-      const festive = document.getElementById('frame-festive-layer');
-
-      ornate.classList.add('hidden');
-      dbl.classList.add('hidden');
-      festive.classList.add('hidden');
-      frame.style.borderWidth = '2px';
-
-      if (style === 'ornate') {
-        ornate.classList.remove('hidden');
-      } else if (style === 'double') {
-        dbl.classList.remove('hidden');
-      } else if (style === 'festive') {
-        festive.classList.remove('hidden');
-      } else {
-        frame.style.borderWidth = '1px';
-      }
-    }
-
-    function syncFieldsToPreview() {
-      const map = [
-        ['f-eyebrow', 'p-eyebrow'],
-        ['f-emoji', 'p-emoji'],
-        ['f-heading', 'p-heading'],
-        ['f-names', 'p-names'],
-        ['f-subtitle', 'p-subtitle'],
-        ['f-date', 'p-date'],
-        ['f-time', 'p-time'],
-        ['f-venue', 'p-venue'],
-        ['f-rsvp', 'p-rsvp'],
-        ['f-footer', 'p-footer']
-      ];
-      map.forEach(([inId, prId]) => {
-        document.getElementById(prId).textContent = document.getElementById(inId).value;
-      });
-    }
-
-    function loadOccasion(occId) {
-      activeOccasion = OCCASIONS.find(o => o.id === occId) || OCCASIONS[0];
-      const d = activeOccasion.data;
-      document.getElementById('f-eyebrow').value = d.eyebrow;
-      document.getElementById('f-emoji').value = activeOccasion.emoji;
-      document.getElementById('f-heading').value = d.heading;
-      document.getElementById('f-names').value = d.names;
-      document.getElementById('f-subtitle').value = d.subtitle;
-      document.getElementById('f-date').value = d.date;
-      document.getElementById('f-time').value = d.time;
-      document.getElementById('f-venue').value = d.venue;
-      document.getElementById('f-rsvp').value = d.rsvp;
-      document.getElementById('f-footer').value = d.footer;
-
-      document.getElementById('select-font').value = activeOccasion.font;
-      document.getElementById('select-border').value = activeOccasion.border;
-
-      applyTheme(activeOccasion.themeId);
-      applyFontPairing(activeOccasion.font);
-      applyBorderStyle(activeOccasion.border);
-      syncFieldsToPreview();
-      renderOccasionStrip();
-    }
-
-    /* =====================================================================
-       4. EVENT LISTENERS
-    ===================================================================== */
-    // Live text binding
-    ['f-eyebrow', 'f-emoji', 'f-heading', 'f-names', 'f-subtitle', 'f-date', 'f-time', 'f-venue', 'f-rsvp', 'f-footer'].forEach(id => {
-      document.getElementById(id).addEventListener('input', syncFieldsToPreview);
+    // Build Occasion Pills
+    const strip = el('occasion-strip');
+    OCCASIONS.forEach((occ) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.dataset.occ = occ.id;
+      btn.className = 'occ-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5';
+      btn.innerHTML = `<span>${occ.emoji}</span><span>${occ.label}</span>`;
+      btn.addEventListener('click', () => loadOccasion(occ.id));
+      strip.appendChild(btn);
     });
 
-    // Mode toggle (Invitation vs Greeting Card)
-    function setCardMode(mode) {
-      cardMode = mode;
-      document.querySelectorAll('.mode-btn').forEach(b => {
-        const active = b.dataset.mode === cardMode;
-        b.className = active
-          ? 'mode-btn rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition sm:text-sm'
-          : 'mode-btn rounded-lg px-3.5 py-2 text-xs font-semibold text-stone-600 transition hover:text-stone-900 sm:text-sm';
-      });
-      const isInvite = cardMode === 'invite';
-      document.getElementById('invite-only-fields').classList.toggle('hidden', !isInvite);
-      document.getElementById('p-details-box').classList.toggle('hidden', !isInvite);
-      document.getElementById('preview-mode-label').textContent = isInvite
-        ? 'Live Preview • 5:7 Event Invitation'
-        : 'Live Preview • 5:7 Greeting Card';
-      const helper = document.getElementById('mode-helper-text');
-      if (helper) {
-        helper.textContent = isInvite
-          ? 'Includes Date, Time, Venue & RSVP box'
-          : 'Clean wish card (no date, time, or venue fields)';
-      }
+    // Build Theme Swatches
+    const swatchWrap = el('theme-swatches');
+    THEMES.forEach((t) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'p-2 rounded-lg border border-gray-200 hover:border-indigo-400 flex items-center gap-2 text-left transition';
+      b.innerHTML = `<span class="w-4 h-4 rounded-full shrink-0 border border-black/10" style="background:${t.bg}; box-shadow: inset 0 0 0 2px ${t.accent};"></span><span class="text-[11px] font-medium text-gray-700 truncate">${t.name}</span>`;
+      b.addEventListener('click', () => applyColors(t.bg, t.accent, t.text, t.sub));
+      swatchWrap.appendChild(b);
+    });
+
+    function applyColors(bg, accent, text, sub) {
+      document.documentElement.style.setProperty('--c-bg', bg);
+      document.documentElement.style.setProperty('--c-accent', accent);
+      document.documentElement.style.setProperty('--c-card-border', accent);
+      document.documentElement.style.setProperty('--c-text', text);
+      document.documentElement.style.setProperty('--c-sub', sub || text);
+      el('in-color-bg').value = bg;
+      el('in-color-accent').value = accent;
+      el('in-color-text').value = text;
     }
 
+    function loadOccasion(id) {
+      const occ = OCCASIONS.find(o => o.id === id);
+      if (!occ) return;
+      currentOccasionId = id;
+
+      document.querySelectorAll('.occ-btn').forEach(btn => {
+        const active = btn.dataset.occ === id;
+        btn.className = active
+          ? 'occ-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border border-indigo-600 bg-indigo-50 text-indigo-700 transition flex items-center gap-1.5'
+          : 'occ-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border border-gray-200 bg-white text-gray-700 hover:bg-gray-50 transition flex items-center gap-1.5';
+      });
+
+      el('in-emoji').value = occ.emoji;
+      el('in-eyebrow').value = occ.eyebrow;
+      el('in-heading').value = occ.heading;
+      el('in-names').value = occ.names;
+      el('in-message').value = occ.message;
+      el('in-date').value = occ.date;
+      el('in-time').value = occ.time;
+      el('in-venue').value = occ.venue;
+      el('in-rsvp').value = occ.rsvp;
+      el('in-footer').value = occ.footer;
+
+      applyColors(occ.bg, occ.accent, occ.text, occ.sub);
+      updatePreview();
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        const active = btn.dataset.mode === mode;
+        btn.className = active
+          ? 'mode-btn py-2.5 px-4 rounded-xl text-sm font-bold transition bg-indigo-600 text-white shadow-sm'
+          : 'mode-btn py-2.5 px-4 rounded-xl text-sm font-bold transition bg-gray-100 text-gray-700 hover:bg-gray-200';
+      });
+
+      const isInvite = mode === 'invite';
+      el('event-fields').classList.toggle('hidden', !isInvite);
+      el('p-event-box').classList.toggle('hidden', !isInvite);
+    }
+
+    function updatePreview() {
+      el('p-emoji').textContent = el('in-emoji').value;
+      el('p-eyebrow').textContent = el('in-eyebrow').value;
+      el('p-heading').textContent = el('in-heading').value;
+      el('p-names').textContent = el('in-names').value;
+      el('p-message').textContent = el('in-message').value;
+      el('p-footer').textContent = el('in-footer').value;
+
+      const dateVal = el('in-date').value.trim();
+      const timeVal = el('in-time').value.trim();
+      el('p-date-time').textContent = [dateVal, timeVal].filter(Boolean).join(' • ');
+      el('p-venue').textContent = el('in-venue').value;
+      el('p-rsvp').textContent = el('in-rsvp').value;
+
+      const eSize = el('in-emoji-size').value + 'px';
+      const hSize = el('in-heading-size').value + 'px';
+      const nSize = el('in-names-size').value + 'px';
+      el('p-emoji').style.fontSize = eSize;
+      el('p-heading').style.fontSize = hSize;
+      el('p-names').style.fontSize = nSize;
+      el('val-emoji-size').textContent = eSize;
+      el('val-heading-size').textContent = hSize;
+      el('val-names-size').textContent = nSize;
+    }
+
+    // Event Listeners
     document.querySelectorAll('.mode-btn').forEach(btn => {
-      btn.addEventListener('click', () => setCardMode(btn.dataset.mode));
+      btn.addEventListener('click', () => setMode(btn.dataset.mode));
     });
 
-    // Font & Border selectors
-    document.getElementById('select-font').addEventListener('change', e => applyFontPairing(e.target.value));
-    document.getElementById('select-border').addEventListener('change', e => applyBorderStyle(e.target.value));
+    ['in-emoji', 'in-eyebrow', 'in-heading', 'in-names', 'in-message', 'in-date', 'in-time', 'in-venue', 'in-rsvp', 'in-footer', 'in-emoji-size', 'in-heading-size', 'in-names-size']
+      .forEach(id => el(id).addEventListener('input', updatePreview));
 
-    // Free-form Title & Name Size Sliders
-    document.getElementById('range-heading-size').addEventListener('input', e => {
-      customHeadingPx = parseInt(e.target.value, 10);
-      document.getElementById('val-heading-size').textContent = `${customHeadingPx}px`;
-      document.getElementById('p-heading').style.fontSize = `${customHeadingPx}px`;
+    el('in-color-bg').addEventListener('input', e => document.documentElement.style.setProperty('--c-bg', e.target.value));
+    el('in-color-accent').addEventListener('input', e => {
+      document.documentElement.style.setProperty('--c-accent', e.target.value);
+      document.documentElement.style.setProperty('--c-card-border', e.target.value);
     });
-    document.getElementById('range-names-size').addEventListener('input', e => {
-      customNamesPx = parseInt(e.target.value, 10);
-      document.getElementById('val-names-size').textContent = `${customNamesPx}px`;
-      document.getElementById('p-names').style.fontSize = `${customNamesPx}px`;
+    el('in-color-text').addEventListener('input', e => {
+      document.documentElement.style.setProperty('--c-text', e.target.value);
+      document.documentElement.style.setProperty('--c-sub', e.target.value);
     });
 
-    // Custom color pickers
-    document.getElementById('custom-bg-color').addEventListener('input', e => {
-      cardEl.style.setProperty('--c-bg', e.target.value);
-      document.getElementById('preview-theme-pill').textContent = 'Custom Colors';
-    });
-    document.getElementById('custom-accent-color').addEventListener('input', e => {
-      cardEl.style.setProperty('--c-accent', e.target.value);
-      cardEl.style.setProperty('--c-border', e.target.value);
-      document.getElementById('preview-theme-pill').textContent = 'Custom Colors';
-    });
-    document.getElementById('custom-text-color').addEventListener('input', e => {
-      cardEl.style.setProperty('--c-text', e.target.value);
-      document.getElementById('preview-theme-pill').textContent = 'Custom Colors';
+    el('in-font').addEventListener('change', e => {
+      const card = el('invite-card');
+      card.classList.remove('font-pair-classic', 'font-pair-royal', 'font-pair-modern', 'font-pair-script');
+      card.classList.add(e.target.value);
     });
 
-    // Shimmer toggle
-    document.getElementById('btn-toggle-shimmer').addEventListener('click', () => {
-      shimmerEnabled = !shimmerEnabled;
-      cardEl.classList.toggle('shimmer-on', shimmerEnabled);
-      document.getElementById('shimmer-status').textContent = shimmerEnabled ? 'On' : 'Off';
+    el('in-border').addEventListener('change', e => {
+      const b = el('card-inner-border');
+      b.classList.remove('border-double-gold', 'border-solid-thin', 'border-dashed-frame', 'border-none-frame');
+      b.classList.add(e.target.value);
     });
 
-    // Photo frame toggle, shape selector, and local upload
-    const togglePhoto = document.getElementById('toggle-photo');
-    const photoShapeBar = document.getElementById('photo-shape-bar');
-    const photoDropzone = document.getElementById('photo-dropzone');
-    const pPhotoWrap = document.getElementById('p-photo-wrap');
-    const pPhotoInner = document.getElementById('p-photo-inner');
-    const pPhotoImg = document.getElementById('p-photo-img');
+    // Photo Upload
+    el('in-photo').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        el('p-photo').src = ev.target.result;
+        el('p-photo-wrap').classList.remove('hidden');
+        el('btn-remove-photo').classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    });
 
-    togglePhoto.addEventListener('change', () => {
-      const on = togglePhoto.checked;
-      photoShapeBar.classList.toggle('hidden', !on);
-      photoShapeBar.classList.toggle('flex', on);
-      photoDropzone.classList.toggle('hidden', !on);
-      photoDropzone.classList.toggle('flex', on);
-      pPhotoWrap.classList.toggle('hidden', !on);
+    el('btn-remove-photo').addEventListener('click', () => {
+      el('in-photo').value = '';
+      el('p-photo').src = '';
+      el('p-photo-wrap').classList.add('hidden');
+      el('btn-remove-photo').classList.add('hidden');
     });
 
     document.querySelectorAll('.shape-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        const shape = btn.dataset.shape;
+        const img = el('p-photo');
+        img.classList.remove('rounded-full', 'rounded-t-full', 'rounded-b-lg', 'rounded-xl');
+        btn.dataset.shape.split(' ').forEach(cls => img.classList.add(cls));
         document.querySelectorAll('.shape-btn').forEach(b => {
-          b.className = b.dataset.shape === shape
-            ? 'shape-btn rounded-lg bg-indigo-600 px-2 py-1 text-[11px] font-semibold text-white'
-            : 'shape-btn rounded-lg bg-white px-2 py-1 text-[11px] font-medium text-stone-600 ring-1 ring-stone-200';
+          b.className = b === btn
+            ? 'shape-btn flex-1 py-1.5 text-xs rounded-lg border border-indigo-500 bg-indigo-50 text-indigo-700 font-medium'
+            : 'shape-btn flex-1 py-1.5 text-xs rounded-lg border border-gray-200 text-gray-600';
         });
-        pPhotoInner.classList.remove('photo-shape-arch', 'photo-shape-circle', 'photo-shape-rounded', 'h-24', 'w-20', 'w-24', 'sm:h-28', 'sm:w-24');
-        if (shape === 'circle') {
-          pPhotoInner.classList.add('photo-shape-circle', 'h-24', 'w-24');
-          pPhotoWrap.style.borderRadius = '9999px';
-        } else if (shape === 'rounded') {
-          pPhotoInner.classList.add('photo-shape-rounded', 'h-24', 'w-24');
-          pPhotoWrap.style.borderRadius = '20px';
-        } else {
-          pPhotoInner.classList.add('photo-shape-arch', 'h-24', 'w-20', 'sm:h-28', 'sm:w-24');
-          pPhotoWrap.style.borderRadius = '9999px 9999px 16px 16px';
-        }
       });
     });
 
-    function handlePhotoFile(file) {
-      if (!file || !file.type.startsWith('image/')) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        pPhotoImg.src = ev.target.result;
-        pPhotoWrap.classList.remove('hidden');
-        showToast('Photo added!', '📸');
-      };
-      reader.readAsDataURL(file);
-    }
-
-    document.getElementById('input-photo').addEventListener('change', e => handlePhotoFile(e.target.files?.[0]));
-    photoDropzone.addEventListener('dragover', e => e.preventDefault());
-    photoDropzone.addEventListener('drop', e => {
-      e.preventDefault();
-      handlePhotoFile(e.dataTransfer?.files?.[0]);
-    });
-    document.getElementById('btn-remove-photo').addEventListener('click', () => {
-      document.getElementById('input-photo').value = '';
-      togglePhoto.checked = false;
-      pPhotoWrap.classList.add('hidden');
-      photoShapeBar.classList.add('hidden');
-      photoDropzone.classList.add('hidden');
+    // Full Preview Modal
+    el('btn-full-preview').addEventListener('click', () => {
+      const clone = el('invite-card').cloneNode(true);
+      clone.id = 'invite-card-envelope-clone';
+      clone.classList.add('mx-auto');
+      el('modal-card-slot').innerHTML = '';
+      el('modal-card-slot').appendChild(clone);
+      el('preview-modal').classList.remove('hidden');
     });
 
-    // Build formatted WhatsApp/SMS caption text
-    function buildShareMessage() {
-      const emoji = document.getElementById('f-emoji').value;
-      const lines = [
-        `${emoji} ${document.getElementById('f-heading').value.toUpperCase()} ${emoji}`,
-        `${document.getElementById('f-names').value}`,
-        ``,
-        document.getElementById('f-subtitle').value
-      ];
-      if (cardMode === 'invite') {
-        lines.push(
-          ``,
-          `📅 Date: ${document.getElementById('f-date').value}`,
-          `⏰ Time: ${document.getElementById('f-time').value}`,
-          `📍 Venue: ${document.getElementById('f-venue').value}`,
-          `💌 ${document.getElementById('f-rsvp').value}`
-        );
-      }
-      const siteUrl = window.location.origin + window.location.pathname;
-      lines.push(
-        ``,
-        document.getElementById('f-footer').value,
-        ``,
-        `✨ Make your own free invitation (no watermark, no login): ${siteUrl}`
-      );
-      return lines.join('\n');
+    el('btn-close-modal').addEventListener('click', () => el('preview-modal').classList.add('hidden'));
+    el('preview-modal').addEventListener('click', (e) => {
+      if (e.target === el('preview-modal')) el('preview-modal').classList.add('hidden');
+    });
+
+    // Toast Helper
+    function showToast(msg) {
+      const t = el('status-toast');
+      t.textContent = msg;
+      setTimeout(() => { if (t.textContent === msg) t.textContent = ''; }, 3500);
     }
 
-    // Helper: copy plain text to clipboard (execCommand fallback for iframe compatibility)
-    function copyPlainText(text) {
+    // Clipboard helper using execCommand for iframe compatibility
+    function copyToClipboard(text) {
       const ta = document.createElement('textarea');
       ta.value = text;
       ta.style.position = 'fixed';
@@ -1277,207 +699,136 @@
       document.body.appendChild(ta);
       ta.select();
       let ok = false;
-      try {
-        ok = document.execCommand('copy');
-      } catch (e) {
-        ok = false;
-      }
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
       document.body.removeChild(ta);
       return ok;
     }
 
-    // Helper: render card element to a PNG canvas via html2canvas
-    // Fixes cursive text clipping & responsive clamp mismatches by waiting for fonts
-    // and cloning at an exact pixel width with generous vertical line-height.
-    async function renderCardCanvas() {
-      const hadShimmer = cardEl.classList.contains('shimmer-on');
-      cardEl.classList.remove('shimmer-on');
-      if (document.fonts && document.fonts.ready) {
-        await document.fonts.ready;
+    // Build Clean Share Message (No asterisks, link at bottom only in text)
+    function buildShareMessage() {
+      const emoji = el('in-emoji').value.trim();
+      const heading = el('in-heading').value.trim().toUpperCase();
+      const names = el('in-names').value.trim();
+      const message = el('in-message').value.trim();
+      const footer = el('in-footer').value.trim();
+      const siteUrl = window.location.origin + window.location.pathname;
+
+      const lines = [];
+      lines.push(`${emoji} ${heading} ${emoji}`.trim());
+      if (names) lines.push(names);
+      lines.push('');
+      if (message) lines.push(message);
+
+      if (currentMode === 'invite') {
+        const dt = [el('in-date').value.trim(), el('in-time').value.trim()].filter(Boolean).join(' • ');
+        const venue = el('in-venue').value.trim();
+        const rsvp = el('in-rsvp').value.trim();
+        lines.push('');
+        if (dt) lines.push(`📅 ${dt}`);
+        if (venue) lines.push(`📍 ${venue}`);
+        if (rsvp) lines.push(`✉️ ${rsvp}`);
       }
-      try {
-        const rect = cardEl.getBoundingClientRect();
-        return await html2canvas(cardEl, {
-          scale: 3,
-          useCORS: true,
-          backgroundColor: null,
-          width: Math.round(rect.width),
-          height: Math.round(rect.height),
-          scrollX: 0,
-          scrollY: -window.scrollY,
-          onclone: clonedDoc => {
-            const clonedCard = clonedDoc.getElementById('invite-card');
-            if (!clonedCard) return;
-            clonedCard.classList.remove('shimmer-on');
-            // Export as sharp full-bleed rectangle so WhatsApp/SMS never show white corner artifacts
-            clonedCard.style.borderRadius = '0px';
-            clonedCard.style.boxShadow = 'none';
-            const heading = clonedDoc.getElementById('p-heading');
-            const names = clonedDoc.getElementById('p-names');
-            if (heading) {
-              heading.style.lineHeight = '1.38';
-              heading.style.paddingTop = '6px';
-              heading.style.paddingBottom = '8px';
-              heading.style.overflow = 'visible';
-            }
-            if (names) {
-              names.style.lineHeight = '1.38';
-              names.style.paddingTop = '4px';
-              names.style.paddingBottom = '6px';
-              names.style.overflow = 'visible';
-            }
-          }
-        });
-      } finally {
-        if (hadShimmer) cardEl.classList.add('shimmer-on');
+
+      if (footer) {
+        lines.push('');
+        lines.push(footer);
       }
+
+      lines.push('');
+      lines.push(`✨ Make your own free invitation (no watermark, no login): ${siteUrl}`);
+      return lines.join('\n');
     }
 
-    // PRIMARY: Share Card + Message (Web Share API with automatic desktop fallback)
-    document.getElementById('btn-share-card').addEventListener('click', async () => {
-      const btn = document.getElementById('btn-share-card');
-      const prevHtml = btn.innerHTML;
-      btn.disabled = true;
-      btn.textContent = 'Preparing Card + Message...';
+    // Export Canvas (Sharp full-bleed corners, zero white artifacts, font-safe spacing)
+    async function renderCardCanvas() {
+      await document.fonts.ready;
+      const card = el('invite-card');
+      const rect = card.getBoundingClientRect();
 
-      const message = buildShareMessage();
-      const fileName = `freetoolshub-${activeOccasion.id}-card.png`;
-
-      try {
-        const canvas = await renderCardCanvas();
-        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-        if (!blob) throw new Error('PNG blob generation failed');
-
-        const file = new File([blob], fileName, { type: 'image/png' });
-
-        // Try native Web Share API with image file + text (works on iOS/Android mobile browsers over HTTPS)
-        if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
-          await navigator.share({
-            title: document.getElementById('f-heading').value,
-            text: message,
-            files: [file]
-          });
-          showToast('Shared card + message!', '🎉');
-        } else {
-          // Desktop / unsupported browser fallback: download PNG + copy text to clipboard
-          const link = document.createElement('a');
-          link.download = fileName;
-          link.href = canvas.toDataURL('image/png');
-          link.click();
-          copyPlainText(message);
-          showToast('PNG downloaded & message copied — ready to paste!', '📋');
+      return await html2canvas(card, {
+        scale: 3,
+        useCORS: true,
+        backgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--c-bg').trim() || '#143628',
+        width: Math.ceil(rect.width),
+        height: Math.ceil(rect.height),
+        onclone: (clonedDoc) => {
+          const clonedCard = clonedDoc.getElementById('invite-card');
+          if (clonedCard) {
+            clonedCard.style.borderRadius = '0px';
+            clonedCard.style.boxShadow = 'none';
+          }
+          const h = clonedDoc.getElementById('p-heading');
+          if (h) {
+            h.style.lineHeight = '1.35';
+            h.style.paddingTop = '6px';
+            h.style.paddingBottom = '10px';
+          }
+          const n = clonedDoc.getElementById('p-names');
+          if (n) {
+            n.style.lineHeight = '1.35';
+            n.style.paddingBottom = '6px';
+          }
         }
-      } catch (err) {
-        // Ignore user cancelling the share sheet
-        if (err && err.name === 'AbortError') {
-          showToast('Share cancelled', 'ℹ️');
-        } else {
-          console.error(err);
-          showToast('Could not share. Try Download PNG + Copy Text.', '⚠️');
-        }
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = prevHtml;
-      }
-    });
+      });
+    }
 
-    // SECONDARY: High-Res PNG Export
-    document.getElementById('btn-download-png').addEventListener('click', async () => {
-      const btn = document.getElementById('btn-download-png');
-      const prevHtml = btn.innerHTML;
-      btn.disabled = true;
-      btn.textContent = 'Generating PNG...';
-
+    // Download PNG (3x scale)
+    el('btn-download-png').addEventListener('click', async () => {
+      showToast('Generating high-res PNG...');
       try {
         const canvas = await renderCardCanvas();
         const link = document.createElement('a');
-        link.download = `freetoolshub-${activeOccasion.id}-card.png`;
+        link.download = `${currentOccasionId}-card.png`;
         link.href = canvas.toDataURL('image/png');
         link.click();
-        showToast('PNG downloaded — zero watermarks!', '🎉');
+        showToast('PNG downloaded!');
       } catch (err) {
-        console.error(err);
-        showToast('Export failed. Try again.', '⚠️');
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = prevHtml;
+        showToast('Export failed. Try again.');
       }
     });
 
-    // TERTIARY: Copy Text Only
-    document.getElementById('btn-copy-whatsapp').addEventListener('click', () => {
-      const ok = copyPlainText(buildShareMessage());
-      if (ok) {
-        showToast('Text copied! Ready for WhatsApp/SMS', '📋');
-      } else {
-        showToast('Unable to copy text', '⚠️');
+    // Copy Text Only
+    el('btn-copy-text').addEventListener('click', () => {
+      const ok = copyToClipboard(buildShareMessage());
+      showToast(ok ? 'Message copied to clipboard!' : 'Could not copy text.');
+    });
+
+    // Share Card + Message (Web Share API with desktop fallback)
+    el('btn-share-all').addEventListener('click', async () => {
+      showToast('Preparing card to share...');
+      const text = buildShareMessage();
+      try {
+        const canvas = await renderCardCanvas();
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        const file = new File([blob], `${currentOccasionId}-card.png`, { type: 'image/png' });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+          await navigator.share({
+            files: [file],
+            title: el('in-heading').value,
+            text
+          });
+          showToast('Shared!');
+        } else {
+          const link = document.createElement('a');
+          link.download = `${currentOccasionId}-card.png`;
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+          copyToClipboard(text);
+          showToast('PNG downloaded & message copied!');
+        }
+      } catch (err) {
+        if (err && err.name !== 'AbortError') {
+          showToast('Sharing cancelled or unavailable.');
+        } else {
+          showToast('');
+        }
       }
     });
 
-    // Reset button
-    document.getElementById('btn-reset').addEventListener('click', () => {
-      loadOccasion(activeOccasion.id);
-      showToast('Reset to defaults', '↺');
-    });
-
-    // Full-Screen Envelope Reveal Modal
-    const envelopeModal = document.getElementById('envelope-modal');
-    const envelopeSlot = document.getElementById('envelope-card-slot');
-    const envelopeFlap = document.getElementById('envelope-flap');
-
-    document.getElementById('btn-open-envelope').addEventListener('click', () => {
-      envelopeSlot.innerHTML = '';
-      const clone = cardEl.cloneNode(true);
-      clone.id = 'invite-card-envelope-clone';
-      clone.classList.add('animate-card-rise');
-      envelopeSlot.appendChild(clone);
-      envelopeFlap.classList.remove('animate-flap');
-      void envelopeFlap.offsetWidth;
-      envelopeFlap.classList.add('animate-flap');
-      envelopeModal.classList.remove('hidden');
-      envelopeModal.classList.add('flex');
-    });
-
-    document.getElementById('btn-close-envelope').addEventListener('click', () => {
-      envelopeModal.classList.add('hidden');
-      envelopeModal.classList.remove('flex');
-    });
-    envelopeModal.addEventListener('click', e => {
-      if (e.target === envelopeModal) {
-        envelopeModal.classList.add('hidden');
-        envelopeModal.classList.remove('flex');
-      }
-    });
-
-    // All Free Tools Modal
-    const toolsModal = document.getElementById('tools-modal');
-    document.getElementById('btn-tools-modal').addEventListener('click', () => {
-      toolsModal.classList.remove('hidden');
-      toolsModal.classList.add('flex');
-    });
-    document.getElementById('btn-close-tools').addEventListener('click', () => {
-      toolsModal.classList.add('hidden');
-      toolsModal.classList.remove('flex');
-    });
-    toolsModal.addEventListener('click', e => {
-      if (e.target === toolsModal) {
-        toolsModal.classList.add('hidden');
-        toolsModal.classList.remove('flex');
-      }
-    });
-
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') {
-        envelopeModal.classList.add('hidden');
-        envelopeModal.classList.remove('flex');
-        toolsModal.classList.add('hidden');
-        toolsModal.classList.remove('flex');
-      }
-    });
-
-    // Initialize App
+    // Initialize default state (Christmas + Greeting Card)
+    setMode('greeting');
     loadOccasion('christmas');
-    setCardMode('greeting');
   </script>
 </body>
 </html>
