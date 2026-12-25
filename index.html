@@ -225,17 +225,6 @@
 
         <div class="editor-scroll space-y-6 lg:max-h-[calc(100vh-14rem)] lg:overflow-y-auto lg:pr-2">
 
-          <!-- Tone / Language Quick-Fill Presets -->
-          <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-stone-50 p-3">
-            <span class="text-xs font-semibold text-stone-600">Quick Wording:</span>
-            <div class="flex flex-wrap gap-1.5" id="tone-buttons">
-              <button type="button" data-tone="warm" class="tone-btn rounded-lg bg-white px-2.5 py-1 text-xs font-semibold text-indigo-700 shadow-sm ring-1 ring-indigo-100">Warm / Casual</button>
-              <button type="button" data-tone="formal" class="tone-btn rounded-lg px-2.5 py-1 text-xs font-medium text-stone-600 hover:bg-white">Formal</button>
-              <button type="button" data-tone="bilingual" id="btn-tone-bilingual" class="tone-btn rounded-lg px-2.5 py-1 text-xs font-medium text-stone-600 hover:bg-white">Bilingual EN/ES</button>
-              <button type="button" data-tone="es" id="btn-tone-es" class="tone-btn hidden rounded-lg px-2.5 py-1 text-xs font-medium text-stone-600 hover:bg-white">Español</button>
-            </div>
-          </div>
-
           <!-- Curated Themes + Custom Color Pickers -->
           <div>
             <div class="mb-2 flex items-center justify-between">
@@ -1097,9 +1086,6 @@
       document.getElementById('f-rsvp').value = d.rsvp;
       document.getElementById('f-footer').value = d.footer;
 
-      // Show Español tone button for Quinceañera
-      document.getElementById('btn-tone-es').classList.toggle('hidden', !activeOccasion.hasEs);
-
       document.getElementById('select-font').value = activeOccasion.font;
       document.getElementById('select-border').value = activeOccasion.border;
 
@@ -1143,34 +1129,6 @@
 
     document.querySelectorAll('.mode-btn').forEach(btn => {
       btn.addEventListener('click', () => setCardMode(btn.dataset.mode));
-    });
-
-    // Tone / Language quick wording presets
-    document.querySelectorAll('.tone-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const tone = btn.dataset.tone;
-        document.querySelectorAll('.tone-btn').forEach(b => {
-          b.classList.remove('bg-white', 'text-indigo-700', 'shadow-sm', 'ring-1', 'ring-indigo-100', 'font-semibold');
-          b.classList.add('text-stone-600', 'font-medium');
-        });
-        btn.classList.add('bg-white', 'text-indigo-700', 'shadow-sm', 'ring-1', 'ring-indigo-100', 'font-semibold');
-        btn.classList.remove('text-stone-600', 'font-medium');
-
-        if (tone === 'formal') {
-          document.getElementById('f-eyebrow').value = 'You Are Cordially Invited';
-          document.getElementById('f-subtitle').value = 'Your gracious presence is requested as we honor this special occasion.';
-        } else if (tone === 'warm') {
-          document.getElementById('f-eyebrow').value = 'Come Celebrate With Us!';
-          document.getElementById('f-subtitle').value = 'Please join us for food, laughter, and unforgettable memories together!';
-        } else if (tone === 'bilingual') {
-          document.getElementById('f-eyebrow').value = 'Join Us • Acompáñanos';
-          document.getElementById('f-subtitle').value = 'Come celebrate this special day with us • Ven a celebrar este día especial con nosotros.';
-        } else if (tone === 'es') {
-          document.getElementById('f-eyebrow').value = 'Estás Cordialmente Invitado';
-          document.getElementById('f-subtitle').value = 'Con alegría te invitamos a celebrar este día tan especial junto a nuestra familia.';
-        }
-        syncFieldsToPreview();
-      });
     });
 
     // Font & Border selectors
@@ -1344,6 +1302,9 @@
             const clonedCard = clonedDoc.getElementById('invite-card');
             if (!clonedCard) return;
             clonedCard.classList.remove('shimmer-on');
+            // Export as sharp full-bleed rectangle so WhatsApp/SMS never show white corner artifacts
+            clonedCard.style.borderRadius = '0px';
+            clonedCard.style.boxShadow = 'none';
             const heading = clonedDoc.getElementById('p-heading');
             const names = clonedDoc.getElementById('p-names');
             if (heading) {
