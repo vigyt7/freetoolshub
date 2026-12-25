@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreeToolsHub — Free No-Signup Invite &amp; Greeting Card Maker</title>
+  <meta name="description" content="Create stunning, watermark-free invitations and greeting cards for Quinceañera, Christmas, New Year 2027, Weddings, Birthdays, Diwali, Eid, and more. 100% free, no login required." />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- html2canvas for High-Res PNG Export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      background-color: #f8f7f4;
+      color: #1f2937;
+    }
+
+    /* Hide scrollbars cleanly for horizontal occasion strip */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Custom subtle scrollbar for editor panel */
+    .editor-scroll::-webkit-scrollbar { width: 6px; }
+    .editor-scroll::-webkit-scrollbar-track { background: transparent; }
+    .editor-scroll::-webkit-scrollbar-thumb { background: #d6d3d1; border-radius: 9999px; }
+
+    /* 5:7 Portrait Card Aspect Ratio */
+    .card-aspect {
+      aspect-ratio: 5 / 7;
+    }
+
+    /* Prevent cursive descender clipping during live preview and html2canvas export */
+    #p-heading {
+      line-height: 1.32 !important;
+      padding: 0.12em 0.18em;
+      overflow: visible !important;
+    }
+    #p-names {
+      line-height: 1.35 !important;
+      padding: 0.08em 0.15em;
+      overflow: visible !important;
+    }
+    #invite-card,
+    #card-frame {
+      box-sizing: border-box;
+    }
+
+    /* Photo frame shapes */
+    .photo-shape-arch { border-radius: 9999px 9999px 14px 14px; }
+    .photo-shape-circle { border-radius: 9999px; }
+    .photo-shape-rounded { border-radius: 18px; }
+
+    /* Card CSS Variables (dynamically updated by theme presets & custom color pickers) */
+    #invite-card {
+      --c-bg: linear-gradient(155deg, #0b132b 0%, #162447 55%, #0f1a36 100%);
+      --c-text: #f8f4e8;
+      --c-muted: #cbd5e1;
+      --c-accent: #e5c158;
+      --c-accent-soft: rgba(229, 193, 88, 0.14);
+      --c-border: #d4af37;
+      background: var(--c-bg);
+      color: var(--c-text);
+    }
+
+    /* Subtle shimmer overlay */
+    @keyframes cardShimmer {
+      0% { transform: translateX(-130%) skewX(-18deg); opacity: 0; }
+      30% { opacity: 0.35; }
+      60% { opacity: 0.35; }
+      100% { transform: translateX(170%) skewX(-18deg); opacity: 0; }
+    }
+    .shimmer-on::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 50%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+      animation: cardShimmer 5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* Envelope Reveal Modal Animations */
+    @keyframes envelopeFlapOpen {
+      0% { transform: rotateX(0deg); opacity: 1; }
+      70% { transform: rotateX(160deg); opacity: 0.85; }
+      100% { transform: rotateX(180deg); opacity: 0; }
+    }
+    @keyframes cardRiseIn {
+      0% { opacity: 0; transform: translateY(50px) scale(0.92); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-flap {
+      transform-origin: top center;
+      animation: envelopeFlapOpen 0.85s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    .animate-card-rise {
+      animation: cardRiseIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification (No alert() anywhere) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[120] hidden items-center gap-2 rounded-2xl bg-stone-900 px-4 py-3 text-sm font-medium text-white shadow-xl">
+    <span id="toast-icon">✨</span>
+    <span id="toast-text">Done</span>
+  </div>
+
+  <!-- Top Navigation / Umbrella Hub Header -->
+  <header class="sticky top-0 z-30 border-b border-stone-200/80 bg-white/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <!-- Brand -->
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-sm">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8-4.9-3.6h6.1L12 3z" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-base font-bold tracking-tight text-stone-900 sm:text-lg">FreeToolsHub</span>
+            <span class="hidden rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 ring-1 ring-emerald-200 sm:inline-flex">
+              100% Free • No Login • No Watermarks
+            </span>
+          </div>
+          <p class="text-[11px] text-stone-500">Multi-Occasion Invitation &amp; Greeting Card Maker</p>
+        </div>
+      </div>
+
+      <!-- Right Actions -->
+      <div class="flex items-center gap-2">
+        <button id="btn-tools-modal" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs font-semibold text-stone-700 transition hover:bg-stone-100">
+          <span>🧰</span>
+          <span class="hidden sm:inline">All Free Tools</span>
+          <span class="rounded-md bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800">Soon</span>
+        </button>
+        <button id="btn-open-envelope" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-stone-900 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-stone-800">
+          <span>✉️</span> Full Preview
+        </button>
+      </div>
+    </div>
+  </header>
+  <!-- AD SLOT #1: Top Responsive Leaderboard Banner (728x90 desktop / 320x50 mobile) — ALWAYS VISIBLE -->
+  <!-- Paste your Google AdSense <ins>, Monetag, or Adsterra script tag inside the container below -->
+  <!-- AD_SLOT_TOP_BANNER_START -->
+  <div id="ad-slot-top" class="mx-auto mt-3 w-full max-w-7xl px-4 sm:px-6" style="display: block !important; visibility: visible !important;">
+    <div class="flex min-h-[60px] w-full items-center justify-center rounded-2xl border border-dashed border-stone-300 bg-white/80 px-4 py-2.5 text-center sm:min-h-[90px]">
+      <div class="flex flex-wrap items-center justify-center gap-2 text-xs text-stone-500">
+        <span class="rounded bg-stone-200/80 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-stone-600">Ad Space</span>
+        <span class="font-medium">Ad Space — Paste Ad Network Code Here (728×90 Desktop / 320×50 Mobile)</span>
+      </div>
+    </div>
+  </div>
+  <!-- AD_SLOT_TOP_BANNER_END -->
+
+  <!-- Occasion Selector Strip -->
+  <section class="mx-auto mt-4 w-full max-w-7xl px-4 sm:px-6">
+    <div class="mb-2 flex items-center justify-between">
+      <span class="text-xs font-semibold uppercase tracking-wider text-stone-500">Choose an Occasion</span>
+      <span class="text-[11px] text-stone-400">Auto-fills wording, theme &amp; accent</span>
+    </div>
+    <div id="occasion-strip" class="no-scrollbar flex gap-2 overflow-x-auto pb-2">
+      <!-- Populated via JavaScript -->
+    </div>
+  </section>
+
+  <!-- Main Editor + Live Preview Workspace -->
+  <main class="mx-auto grid w-full max-w-7xl flex-1 grid-cols-1 gap-6 px-4 py-4 lg:grid-cols-12 lg:gap-8 sm:px-6">
+
+    <!-- LEFT: Control Panel -->
+    <section class="order-2 lg:order-1 lg:col-span-6">
+      <div class="rounded-3xl border border-stone-200/80 bg-white p-4 shadow-sm sm:p-6">
+        <!-- Panel Header & Mode Toggle -->
+        <div class="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-stone-100 pb-4">
+          <div>
+            <h1 class="text-base font-bold text-stone-900 sm:text-lg">Customize Your Card</h1>
+            <p class="text-xs text-stone-500">Updates live • Everything stays privately in your browser</p>
+          </div>
+          <!-- Card Mode Toggle: Invitation vs Greeting Card -->
+          <div class="inline-flex rounded-xl bg-stone-100 p-1">
+            <button type="button" data-mode="invite" class="mode-btn rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-stone-900 shadow-sm transition">
+              Invitation
+            </button>
+            <button type="button" data-mode="greeting" class="mode-btn rounded-lg px-3 py-1.5 text-xs font-medium text-stone-600 transition hover:text-stone-900">
+              Greeting Card
+            </button>
+          </div>
+        </div>
+
+        <div class="editor-scroll space-y-6 lg:max-h-[calc(100vh-14rem)] lg:overflow-y-auto lg:pr-2">
+
+          <!-- Tone / Language Quick-Fill Presets -->
+          <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-stone-50 p-3">
+            <span class="text-xs font-semibold text-stone-600">Quick Wording:</span>
+            <div class="flex flex-wrap gap-1.5" id="tone-buttons">
+              <button type="button" data-tone="warm" class="tone-btn rounded-lg bg-white px-2.5 py-1 text-xs font-semibold text-indigo-700 shadow-sm ring-1 ring-indigo-100">Warm / Casual</button>
+              <button type="button" data-tone="formal" class="tone-btn rounded-lg px-2.5 py-1 text-xs font-medium text-stone-600 hover:bg-white">Formal</button>
+              <button type="button" data-tone="bilingual" id="btn-tone-bilingual" class="tone-btn rounded-lg px-2.5 py-1 text-xs font-medium text-stone-600 hover:bg-white">Bilingual EN/ES</button>
+              <button type="button" data-tone="es" id="btn-tone-es" class="tone-btn hidden rounded-lg px-2.5 py-1 text-xs font-medium text-stone-600 hover:bg-white">Español</button>
+            </div>
+          </div>
+
+          <!-- Curated Themes + Custom Color Pickers -->
+          <div>
+            <div class="mb-2 flex items-center justify-between">
+              <label class="text-xs font-semibold uppercase tracking-wider text-stone-500">Color Theme</label>
+              <button id="btn-toggle-shimmer" type="button" class="text-[11px] font-semibold text-indigo-600 hover:text-indigo-700">
+                ✨ Shimmer: <span id="shimmer-status">On</span>
+              </button>
+            </div>
+            <div id="theme-grid" class="grid grid-cols-2 gap-2 sm:grid-cols-3">
+              <!-- Populated by JS -->
+            </div>
+            <!-- Custom color override -->
+            <div class="mt-3 flex flex-wrap items-center gap-4 rounded-xl border border-stone-200/80 bg-stone-50/70 px-3 py-2 text-xs">
+              <span class="font-medium text-stone-600">Custom Colors:</span>
+              <label class="flex cursor-pointer items-center gap-1.5">
+                <input id="custom-bg-color" type="color" value="#162447" class="h-6 w-6 cursor-pointer rounded border-0 bg-transparent p-0" />
+                <span class="text-stone-600">Background</span>
+              </label>
+              <label class="flex cursor-pointer items-center gap-1.5">
+                <input id="custom-accent-color" type="color" value="#e5c158" class="h-6 w-6 cursor-pointer rounded border-0 bg-transparent p-0" />
+                <span class="text-stone-600">Accent / Border</span>
+              </label>
+              <label class="flex cursor-pointer items-center gap-1.5">
+                <input id="custom-text-color" type="color" value="#f8f4e8" class="h-6 w-6 cursor-pointer rounded border-0 bg-transparent p-0" />
+                <span class="text-stone-600">Text</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Typography Pairing & Border Style -->
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="select-font" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-stone-500">Typography Pairing</label>
+              <select id="select-font" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2.5 text-sm text-stone-800 outline-none focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-100">
+                <option value="script-serif">Elegant Script + Serif</option>
+                <option value="classic-serif">Classic Serif (Cinzel + Playfair)</option>
+                <option value="modern-sans">Modern Sans (Jakarta + Inter)</option>
+                <option value="festive-playful">Festive Playful (Poppins + Script)</option>
+              </select>
+            </div>
+            <div>
+              <label for="select-border" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-stone-500">Border / Frame Style</label>
+              <select id="select-border" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2.5 text-sm text-stone-800 outline-none focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-100">
+                <option value="ornate">Ornate Corner Accents</option>
+                <option value="double">Double Gold Line</option>
+                <option value="minimal">Minimal Clean</option>
+                <option value="festive">Festive Stars &amp; Confetti</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Free-Form Text Size & Layout Controls -->
+          <div class="grid grid-cols-1 gap-4 rounded-2xl border border-stone-200/80 bg-stone-50/70 p-3.5 sm:grid-cols-2">
+            <div>
+              <div class="mb-1 flex items-center justify-between text-xs">
+                <label for="range-heading-size" class="font-semibold text-stone-700">Title Size</label>
+                <span id="val-heading-size" class="font-mono text-[11px] text-stone-500">40px</span>
+              </div>
+              <input id="range-heading-size" type="range" min="20" max="58" value="40" class="w-full accent-indigo-600" />
+            </div>
+            <div>
+              <div class="mb-1 flex items-center justify-between text-xs">
+                <label for="range-names-size" class="font-semibold text-stone-700">Name / Subtitle Size</label>
+                <span id="val-names-size" class="font-mono text-[11px] text-stone-500">16px</span>
+              </div>
+              <input id="range-names-size" type="range" min="12" max="32" value="16" class="w-full accent-indigo-600" />
+            </div>
+          </div>
+
+          <!-- Client-Side Photo Upload -->
+          <div class="rounded-2xl border border-stone-200 bg-stone-50/70 p-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <input id="toggle-photo" type="checkbox" class="h-4 w-4 rounded border-stone-300 text-indigo-600 focus:ring-indigo-500" />
+                <label for="toggle-photo" class="text-xs font-semibold text-stone-800 sm:text-sm">Add Optional Photo Frame</label>
+              </div>
+              <div id="photo-shape-bar" class="hidden items-center gap-1">
+                <button type="button" data-shape="arch" class="shape-btn rounded-lg bg-indigo-600 px-2 py-1 text-[11px] font-semibold text-white">Arch</button>
+                <button type="button" data-shape="circle" class="shape-btn rounded-lg bg-white px-2 py-1 text-[11px] font-medium text-stone-600 ring-1 ring-stone-200">Circle</button>
+                <button type="button" data-shape="rounded" class="shape-btn rounded-lg bg-white px-2 py-1 text-[11px] font-medium text-stone-600 ring-1 ring-stone-200">Square</button>
+              </div>
+            </div>
+            <div id="photo-dropzone" class="mt-3 hidden flex-wrap items-center justify-between gap-2 rounded-xl border border-dashed border-stone-300 bg-white px-3 py-2.5">
+              <div class="flex items-center gap-2">
+                <label class="cursor-pointer rounded-lg bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100">
+                  Upload Photo
+                  <input id="input-photo" type="file" accept="image/*" class="hidden" />
+                </label>
+                <span class="text-[11px] text-stone-500">or drag &amp; drop here</span>
+              </div>
+              <button id="btn-remove-photo" type="button" class="text-xs font-medium text-stone-500 hover:text-rose-600">Remove</button>
+            </div>
+          </div>
+
+          <!-- Text Input Fields -->
+          <div class="space-y-3.5">
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div>
+                <label for="f-eyebrow" class="mb-1 block text-xs font-medium text-stone-600">Top Eyebrow / Tagline</label>
+                <input id="f-eyebrow" type="text" class="w-full rounded-xl border border-stone-200 px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" />
+              </div>
+              <div>
+                <label for="f-emoji" class="mb-1 block text-xs font-medium text-stone-600">Top Icon / Emoji</label>
+                <input id="f-emoji" type="text" maxlength="6" class="w-full rounded-xl border border-stone-200 px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" />
+              </div>
+            </div>
+
+            <div>
+              <label for="f-heading" class="mb-1 block text-xs font-medium text-stone-600">Main Heading / Occasion Title</label>
+              <input id="f-heading" type="text" class="w-full rounded-xl border border-stone-200 px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" />
+            </div>
+
+            <div>
+              <label for="f-names" class="mb-1 block text-xs font-medium text-stone-600">Honoree / Guest / Family Name(s)</label>
+              <input id="f-names" type="text" class="w-full rounded-xl border border-stone-200 px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" />
+            </div>
+
+            <div>
+              <label for="f-subtitle" class="mb-1 block text-xs font-medium text-stone-600">Subtitle / Personal Message</label>
+              <textarea id="f-subtitle" rows="2" class="w-full rounded-xl border border-stone-200 px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"></textarea>
+            </div>
+
+            <!-- Invite-only Fields (hidden in Greeting Card mode) -->
+            <div id="invite-only-fields" class="space-y-3.5 rounded-2xl border border-stone-100 bg-stone-50/50 p-3.5">
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div>
+                  <label for="f-date" class="mb-1 block text-xs font-medium text-stone-600">Date</label>
+                  <input id="f-date" type="text" class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" />
+                </div>
+                <div>
+                  <label for="f-time" class="mb-1 block text-xs font-medium text-stone-600">Time</label>
+                  <input id="f-time" type="text" class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" />
+                </div>
+              </div>
+              <div>
+                <label for="f-venue" class="mb-1 block text-xs font-medium text-stone-600">Venue / Address</label>
+                <input id="f-venue" type="text" class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" />
+              </div>
+              <div>
+                <label for="f-rsvp" class="mb-1 block text-xs font-medium text-stone-600">RSVP / Contact Note</label>
+                <input id="f-rsvp" type="text" class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" />
+              </div>
+            </div>
+
+            <div>
+              <label for="f-footer" class="mb-1 block text-xs font-medium text-stone-600">Footer Note</label>
+              <input id="f-footer" type="text" class="w-full rounded-xl border border-stone-200 px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100" />
+            </div>
+          </div>
+
+          <div class="flex justify-end pt-2">
+            <button id="btn-reset" type="button" class="rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2 text-xs font-semibold text-stone-600 transition hover:bg-stone-100 hover:text-stone-900">
+              ↺ Reset to Occasion Defaults
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Sticky Live 5:7 Portrait Card Preview -->
+    <section class="order-1 flex flex-col items-center lg:order-2 lg:col-span-6 lg:sticky lg:top-20 lg:self-start">
+      <div class="w-full max-w-[440px]">
+        <div class="mb-2 flex items-center justify-between px-1 text-xs font-medium text-stone-500">
+          <span id="preview-mode-label">Live Preview • 5:7 Invitation</span>
+          <span id="preview-theme-pill" class="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-semibold text-stone-700 shadow-sm ring-1 ring-stone-200">Royal Gold &amp; Midnight</span>
+        </div>
+
+        <!-- THE CARD (Exported cleanly at high resolution via html2canvas) -->
+        <div id="invite-card" class="card-aspect shimmer-on relative w-full overflow-hidden rounded-2xl p-5 shadow-2xl transition-all duration-300 sm:p-6">
+          <!-- Inner Frame Layer -->
+          <div id="card-frame" class="relative flex h-full w-full flex-col items-center justify-between rounded-xl border-2 px-5 py-6 text-center" style="border-color: var(--c-border);">
+
+            <!-- Ornate Corner SVG Accents (visible in 'ornate' frame mode) -->
+            <div id="frame-ornate-layer" class="pointer-events-none absolute inset-0">
+              <svg class="absolute left-2 top-2 h-8 w-8 opacity-85" style="color: var(--c-accent);" viewBox="0 0 40 40" fill="none">
+                <path d="M4 32V10C4 6.686 6.686 4 10 4H32" stroke="currentColor" stroke-width="1.8"/>
+                <circle cx="10" cy="10" r="2.2" fill="currentColor"/>
+              </svg>
+              <svg class="absolute right-2 top-2 h-8 w-8 -scale-x-100 opacity-85" style="color: var(--c-accent);" viewBox="0 0 40 40" fill="none">
+                <path d="M4 32V10C4 6.686 6.686 4 10 4H32" stroke="currentColor" stroke-width="1.8"/>
+                <circle cx="10" cy="10" r="2.2" fill="currentColor"/>
+              </svg>
+              <svg class="absolute bottom-2 left-2 h-8 w-8 -scale-y-100 opacity-85" style="color: var(--c-accent);" viewBox="0 0 40 40" fill="none">
+                <path d="M4 32V10C4 6.686 6.686 4 10 4H32" stroke="currentColor" stroke-width="1.8"/>
+                <circle cx="10" cy="10" r="2.2" fill="currentColor"/>
+              </svg>
+              <svg class="absolute bottom-2 right-2 h-8 w-8 -scale-x-100 -scale-y-100 opacity-85" style="color: var(--c-accent);" viewBox="0 0 40 40" fill="none">
+                <path d="M4 32V10C4 6.686 6.686 4 10 4H32" stroke="currentColor" stroke-width="1.8"/>
+                <circle cx="10" cy="10" r="2.2" fill="currentColor"/>
+              </svg>
+            </div>
+
+            <!-- Double-line inset (visible in 'double' frame mode) -->
+            <div id="frame-double-layer" class="pointer-events-none absolute inset-1.5 hidden rounded-lg border" style="border-color: var(--c-accent);"></div>
+
+            <!-- Festive Stars/Confetti layer (visible in 'festive' frame mode) -->
+            <div id="frame-festive-layer" class="pointer-events-none absolute inset-0 hidden overflow-hidden">
+              <span class="absolute left-5 top-5 text-sm opacity-80" style="color: var(--c-accent);">✦</span>
+              <span class="absolute right-6 top-8 text-xs opacity-75" style="color: var(--c-accent);">★</span>
+              <span class="absolute left-8 top-24 text-[10px] opacity-60" style="color: var(--c-accent);">✧</span>
+              <span class="absolute right-5 bottom-24 text-sm opacity-80" style="color: var(--c-accent);">✦</span>
+              <span class="absolute left-6 bottom-12 text-xs opacity-70" style="color: var(--c-accent);">★</span>
+              <span class="absolute right-10 bottom-6 text-[10px] opacity-75" style="color: var(--c-accent);">✧</span>
+            </div>
+
+            <!-- Card Top: Emoji + Eyebrow -->
+            <div class="relative z-10 flex flex-col items-center">
+              <div id="p-emoji" class="mb-1 text-2xl leading-none">👑</div>
+              <p id="p-eyebrow" class="text-[10px] font-semibold uppercase tracking-[0.26em]" style="color: var(--c-accent);">
+                You Are Invited
+              </p>
+            </div>
+
+            <!-- Card Center: Photo + Main Heading + Names + Subtitle -->
+            <div class="relative z-10 my-1 flex w-full flex-col items-center">
+              <!-- Optional Photo -->
+              <div id="p-photo-wrap" class="mb-2.5 hidden border-2 p-1 shadow-md" style="border-color: var(--c-accent); background: rgba(255,255,255,0.2);">
+                <div id="p-photo-inner" class="photo-shape-arch h-24 w-20 overflow-hidden bg-black/10 sm:h-28 sm:w-24">
+                  <img id="p-photo-img" src="https://placehold.co/300x360/e2e8f0/475569?text=Photo" alt="Card photo" class="h-full w-full object-cover object-top" />
+                </div>
+              </div>
+
+              <h2 id="p-heading" class="leading-tight" style="font-family: 'Great Vibes', cursive; font-size: 40px; color: var(--c-text);">
+                Mis Quince Años
+              </h2>
+
+              <p id="p-names" class="mt-1 font-semibold tracking-wide" style="font-size: 16px; color: var(--c-accent);">
+                Sofia Valentina Morales
+              </p>
+
+              <!-- Divider -->
+              <div class="my-2.5 flex w-1/2 items-center justify-center gap-2">
+                <span class="h-px flex-1 opacity-60" style="background: var(--c-accent);"></span>
+                <span class="text-[9px]" style="color: var(--c-accent);">◆</span>
+                <span class="h-px flex-1 opacity-60" style="background: var(--c-accent);"></span>
+              </div>
+
+              <p id="p-subtitle" class="max-w-[92%] text-xs leading-relaxed sm:text-[13px]" style="color: var(--c-muted);">
+                Please join us as we celebrate this unforgettable milestone.
+              </p>
+            </div>
+
+            <!-- Card Event Details Box (hidden in Greeting Card mode) -->
+            <div id="p-details-box" class="relative z-10 w-full space-y-1.5 rounded-xl px-3 py-2.5" style="background: var(--c-accent-soft);">
+              <p id="p-date" class="text-xs font-bold uppercase tracking-[0.14em]" style="color: var(--c-text);">
+                Saturday, October 24, 2026
+              </p>
+              <p id="p-time" class="text-[11px] font-medium" style="color: var(--c-accent);">
+                4:00 PM Ceremony • 6:30 PM Reception
+              </p>
+              <p id="p-venue" class="pt-0.5 text-[11px] leading-snug" style="color: var(--c-muted);">
+                The Grand Rose Ballroom, Austin, TX
+              </p>
+              <p id="p-rsvp" class="text-[10px] font-semibold uppercase tracking-[0.12em]" style="color: var(--c-text);">
+                RSVP: By Oct 1 • (512) 555-0194
+              </p>
+            </div>
+
+            <!-- Card Footer -->
+            <p id="p-footer" class="relative z-10 pt-1 text-[10px] italic tracking-wide opacity-90" style="color: var(--c-muted);">
+              With love from our family
+            </p>
+          </div>
+        </div>
+
+        <!-- Output & Sharing Buttons -->
+        <div class="mt-4 space-y-2.5">
+          <!-- Primary: Web Share API (Image + Text together on mobile; downloads PNG + copies text on desktop) -->
+          <button id="btn-share-card" type="button" class="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 px-4 py-3.5 text-sm font-bold text-white shadow-md shadow-emerald-200 transition hover:from-emerald-700 hover:to-teal-700 active:scale-[0.99]">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+            </svg>
+            Share Card + Message
+          </button>
+
+          <!-- Secondary & Tertiary: Download PNG + Copy Text Only -->
+          <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            <button id="btn-download-png" type="button" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white shadow-md shadow-indigo-200 transition hover:bg-indigo-700 active:scale-[0.99]">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
+              </svg>
+              Download PNG
+            </button>
+            <button id="btn-copy-whatsapp" type="button" class="inline-flex items-center justify-center gap-2 rounded-2xl border border-stone-200 bg-white px-4 py-3 text-sm font-semibold text-stone-800 shadow-sm transition hover:bg-stone-50 active:scale-[0.99]">
+              <span>💬</span> Copy Text Only
+            </button>
+          </div>
+        </div>
+        <p class="mt-2 text-center text-[11px] text-stone-400">
+          Zero watermarks • High-res 3× PNG export • Works offline
+        </p>
+
+        <!-- AD SLOT #2: Inline / Sidebar Responsive Rectangle (300x250) — ALWAYS VISIBLE -->
+        <!-- Paste your Google AdSense <ins>, Monetag, or Adsterra script tag inside the container below -->
+        <!-- AD_SLOT_SIDEBAR_RECT_START -->
+        <div id="ad-slot-rect" class="mt-5 w-full" style="display: block !important; visibility: visible !important;">
+          <div class="mx-auto flex min-h-[250px] w-full max-w-[336px] flex-col items-center justify-center rounded-2xl border border-dashed border-stone-300 bg-white/80 p-4 text-center">
+            <span class="mb-2 rounded bg-stone-200/80 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-stone-600">Ad Space</span>
+            <p class="text-xs font-medium text-stone-500">Ad Space — Paste Ad Network Code Here</p>
+            <p class="mt-1 text-[11px] text-stone-400">Responsive / Rectangle (300×250)</p>
+          </div>
+        </div>
+        <!-- AD_SLOT_SIDEBAR_RECT_END -->
+      </div>
+    </section>
+  </main>
+
+  <!-- AD SLOT #3: Bottom Responsive Footer Banner — ALWAYS VISIBLE -->
+  <!-- Paste your Google AdSense <ins>, Monetag, or Adsterra script tag inside the container below -->
+  <!-- AD_SLOT_BOTTOM_BANNER_START -->
+  <div id="ad-slot-bottom" class="mx-auto mt-4 mb-6 w-full max-w-7xl px-4 sm:px-6" style="display: block !important; visibility: visible !important;">
+    <div class="flex min-h-[90px] w-full items-center justify-center rounded-2xl border border-dashed border-stone-300 bg-white/80 px-4 py-3 text-center">
+      <div class="flex flex-wrap items-center justify-center gap-2 text-xs text-stone-500">
+        <span class="rounded bg-stone-200/80 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-stone-600">Ad Space</span>
+        <span class="font-medium">Ad Space — Paste Ad Network Code Here (Google AdSense / Monetag / Adsterra)</span>
+      </div>
+    </div>
+  </div>
+  <!-- AD_SLOT_BOTTOM_BANNER_END -->
+
+  <!-- Footer -->
+  <footer class="border-t border-stone-200 bg-white py-5 text-center text-xs text-stone-500">
+    <div class="mx-auto max-w-7xl px-4">
+      <p><strong class="text-stone-700">FreeToolsHub</strong> — 100% free, browser-based tools. No signups, no watermarks, no data uploaded.</p>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Envelope Reveal Modal -->
+  <div id="envelope-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/75 p-4 backdrop-blur-sm">
+    <div class="relative flex w-full max-w-[430px] flex-col items-center">
+      <button id="btn-close-envelope" type="button" class="absolute -top-11 right-0 rounded-full bg-white/15 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-white/25">
+        Close ✕
+      </button>
+      <!-- Animated envelope flap -->
+      <div id="envelope-flap" class="pointer-events-none absolute -top-2 z-20 h-24 w-full rounded-t-2xl border border-amber-200/40 bg-gradient-to-b from-amber-100/90 to-stone-200/80 shadow-lg"></div>
+      <div id="envelope-card-slot" class="w-full"></div>
+      <p class="mt-4 text-xs text-white/75">Press Esc or click outside to return to editor</p>
+    </div>
+  </div>
+
+  <!-- "All Free Tools (Coming Soon)" Umbrella Hub Modal -->
+  <div id="tools-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/60 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-3xl bg-white p-6 shadow-2xl">
+      <div class="mb-4 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-bold text-stone-900">FreeToolsHub Directory</h2>
+          <p class="text-xs text-stone-500">All 100% free, zero-login browser utilities</p>
+        </div>
+        <button id="btn-close-tools" type="button" class="rounded-xl bg-stone-100 px-3 py-1.5 text-xs font-semibold text-stone-600 hover:bg-stone-200">✕</button>
+      </div>
+      <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        <div class="rounded-2xl border border-indigo-200 bg-indigo-50/70 p-3.5">
+          <p class="text-xs font-bold text-indigo-800">🎉 Invite &amp; Card Maker</p>
+          <p class="mt-1 text-[11px] text-indigo-700/80">10 occasions, PNG export, WhatsApp text. <strong>Live Now</strong></p>
+        </div>
+        <div class="rounded-2xl border border-stone-200 bg-stone-50 p-3.5">
+          <p class="text-xs font-bold text-stone-700">💸 Event Budget Splitter</p>
+          <p class="mt-1 text-[11px] text-stone-500">Split Quinceañera, wedding &amp; party costs. Coming soon.</p>
+        </div>
+        <div class="rounded-2xl border border-stone-200 bg-stone-50 p-3.5">
+          <p class="text-xs font-bold text-stone-700">🍽️ Catering Quantity Calc</p>
+          <p class="mt-1 text-[11px] text-stone-500">Estimate food, drinks &amp; ice by guest count. Coming soon.</p>
+        </div>
+        <div class="rounded-2xl border border-stone-200 bg-stone-50 p-3.5">
+          <p class="text-xs font-bold text-stone-700">🧾 Invoice &amp; Receipt Maker</p>
+          <p class="mt-1 text-[11px] text-stone-500">Clean PDF receipts with no signup. Coming soon.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. CURATED THEMES (6 Rich Luxury & Festive Themes)
+    ===================================================================== */
+    const THEMES = [
+      {
+        id: 'royal-gold',
+        name: 'Royal Gold & Midnight',
+        swatch: 'linear-gradient(135deg, #0b132b, #e5c158)',
+        bgHex: '#162447',
+        accentHex: '#e5c158',
+        textHex: '#f8f4e8',
+        vars: {
+          '--c-bg': 'linear-gradient(155deg, #0b132b 0%, #162447 55%, #0f1a36 100%)',
+          '--c-text': '#f8f4e8',
+          '--c-muted': '#cbd5e1',
+          '--c-accent': '#e5c158',
+          '--c-accent-soft': 'rgba(229, 193, 88, 0.14)',
+          '--c-border': '#d4af37'
+        }
+      },
+      {
+        id: 'emerald-champagne',
+        name: 'Emerald & Champagne',
+        swatch: 'linear-gradient(135deg, #0e3b2e, #e5cfa3)',
+        bgHex: '#134e3e',
+        accentHex: '#e5cfa3',
+        textHex: '#faf6ee',
+        vars: {
+          '--c-bg': 'linear-gradient(155deg, #0a2e24 0%, #134e3e 55%, #0a2820 100%)',
+          '--c-text': '#faf6ee',
+          '--c-muted': '#cde0d9',
+          '--c-accent': '#e5cfa3',
+          '--c-accent-soft': 'rgba(229, 207, 163, 0.14)',
+          '--c-border': '#d7bc83'
+        }
+      },
+      {
+        id: 'blush-rose',
+        name: 'Blush Rose & Gold',
+        swatch: 'linear-gradient(135deg, #fce7ea, #b76e79)',
+        bgHex: '#fae6e8',
+        accentHex: '#b76e79',
+        textHex: '#4a262b',
+        vars: {
+          '--c-bg': 'linear-gradient(155deg, #fff8f9 0%, #fae4e7 55%, #f4d3d8 100%)',
+          '--c-text': '#4a262b',
+          '--c-muted': '#7d5056',
+          '--c-accent': '#b76e79',
+          '--c-accent-soft': 'rgba(183, 110, 121, 0.14)',
+          '--c-border': '#c98891'
+        }
+      },
+      {
+        id: 'crimson-holiday',
+        name: 'Crimson Holiday',
+        swatch: 'linear-gradient(135deg, #7f1d1d, #f5d07a)',
+        bgHex: '#7f1d1d',
+        accentHex: '#f5d07a',
+        textHex: '#fffaf0',
+        vars: {
+          '--c-bg': 'linear-gradient(155deg, #5c1014 0%, #8a1c22 55%, #4f0e12 100%)',
+          '--c-text': '#fffaf0',
+          '--c-muted': '#f3d6d8',
+          '--c-accent': '#f5d07a',
+          '--c-accent-soft': 'rgba(245, 208, 122, 0.15)',
+          '--c-border': '#e2b95b'
+        }
+      },
+      {
+        id: 'winter-frost',
+        name: 'Winter Frost Blue',
+        swatch: 'linear-gradient(135deg, #e0f2fe, #2563eb)',
+        bgHex: '#e8f4fc',
+        accentHex: '#1d4ed8',
+        textHex: '#0f2942',
+        vars: {
+          '--c-bg': 'linear-gradient(155deg, #f8fcff 0%, #e1f0fa 55%, #cee5f7 100%)',
+          '--c-text': '#0f2942',
+          '--c-muted': '#3f6282',
+          '--c-accent': '#1d4ed8',
+          '--c-accent-soft': 'rgba(29, 78, 216, 0.10)',
+          '--c-border': '#60a5fa'
+        }
+      },
+      {
+        id: 'ivory-terracotta',
+        name: 'Warm Ivory & Terracotta',
+        swatch: 'linear-gradient(135deg, #fbf4ea, #c26543)',
+        bgHex: '#fbf2e6',
+        accentHex: '#b85c38',
+        textHex: '#3d251b',
+        vars: {
+          '--c-bg': 'linear-gradient(155deg, #fffcf8 0%, #f8ede0 55%, #f0dcc8 100%)',
+          '--c-text': '#3d251b',
+          '--c-muted': '#7a5241',
+          '--c-accent': '#b85c38',
+          '--c-accent-soft': 'rgba(184, 92, 56, 0.12)',
+          '--c-border': '#c97b5b'
+        }
+      }
+    ];
+
+    /* =====================================================================
+       2. ALL 10 OCCASION PRESETS
+    ===================================================================== */
+    const OCCASIONS = [
+      {
+        id: 'quinceanera',
+        label: 'Quinceañera',
+        emoji: '👑',
+        themeId: 'blush-rose',
+        font: 'script-serif',
+        border: 'ornate',
+        hasEs: true,
+        data: {
+          eyebrow: 'You Are Cordially Invited',
+          heading: 'Mis Quince Años',
+          names: 'Sofia Valentina Morales',
+          subtitle: 'With the blessing of her parents, please join us to celebrate her Quinceañera.',
+          date: 'Saturday, October 24, 2026',
+          time: '4:00 PM Ceremony • 6:30 PM Reception',
+          venue: 'The Grand Rose Ballroom, Austin, TX',
+          rsvp: 'RSVP by Oct 1 • (512) 555-0194',
+          footer: 'Formal Attire • Con mucho cariño'
+        }
+      },
+      {
+        id: 'christmas',
+        label: 'Christmas',
+        emoji: '🎄',
+        themeId: 'crimson-holiday',
+        font: 'classic-serif',
+        border: 'festive',
+        data: {
+          eyebrow: 'Season’s Greetings',
+          heading: 'Merry Christmas',
+          names: 'The Martinez Family',
+          subtitle: 'Wishing you warmth, laughter, and joy this holiday season! Join us for cozy dinner & cocoa.',
+          date: 'Friday, December 25, 2026',
+          time: '6:00 PM Dinner & Gift Exchange',
+          venue: '214 Evergreen Lane, Denver, CO',
+          rsvp: 'RSVP by Dec 20 • Text (303) 555-0142',
+          footer: 'Peace, Love & Holiday Cheer'
+        }
+      },
+      {
+        id: 'newyear',
+        label: 'New Year 2027',
+        emoji: '🥂',
+        themeId: 'royal-gold',
+        font: 'classic-serif',
+        border: 'festive',
+        data: {
+          eyebrow: 'Cheers to 2027',
+          heading: 'Happy New Year',
+          names: 'NYE Countdown Party',
+          subtitle: 'Pop the champagne and ring in 2027 with music, drinks, and midnight fireworks!',
+          date: 'Thursday, December 31, 2026',
+          time: '8:30 PM Until Midnight & Beyond',
+          venue: 'Skyline Lounge, 880 Harbor Blvd',
+          rsvp: 'RSVP: (213) 555-0188 • Dress to Impress',
+          footer: 'Here’s to bright new beginnings'
+        }
+      },
+      {
+        id: 'birthday',
+        label: 'Birthday',
+        emoji: '🎂',
+        themeId: 'ivory-terracotta',
+        font: 'festive-playful',
+        border: 'festive',
+        data: {
+          eyebrow: 'Let’s Celebrate!',
+          heading: 'Happy Birthday',
+          names: 'Maya’s 30th Celebration',
+          subtitle: 'Come enjoy great food, cake, music, and unforgettable memories with friends & family.',
+          date: 'Saturday, July 18, 2027',
+          time: '5:00 PM – 10:00 PM',
+          venue: 'Sunny Terrace Patio, San Diego, CA',
+          rsvp: 'RSVP by July 10 • (619) 555-0133',
+          footer: 'Your presence is the best gift'
+        }
+      },
+      {
+        id: 'wedding',
+        label: 'Wedding',
+        emoji: '💍',
+        themeId: 'emerald-champagne',
+        font: 'script-serif',
+        border: 'double',
+        data: {
+          eyebrow: 'Together With Their Families',
+          heading: 'Save the Date',
+          names: 'Elena & Daniel',
+          subtitle: 'We joyfully invite you to witness and celebrate the beginning of our forever.',
+          date: 'Saturday, September 12, 2026',
+          time: '4:30 PM Ceremony • Dinner to Follow',
+          venue: 'Willow Creek Estate, Napa, CA',
+          rsvp: 'RSVP by Aug 1 • elenaanddaniel.example',
+          footer: 'Black Tie Optional • Adults Reception'
+        }
+      },
+      {
+        id: 'baby',
+        label: 'Baby Shower',
+        emoji: '🍼',
+        themeId: 'winter-frost',
+        font: 'script-serif',
+        border: 'ornate',
+        data: {
+          eyebrow: 'A Little Miracle Is On The Way',
+          heading: 'Baby Shower',
+          names: 'Honoring Jessica & Mark',
+          subtitle: 'Join us for brunch, games, and sweet wishes as we welcome our newest bundle of joy.',
+          date: 'Sunday, May 16, 2027',
+          time: '11:00 AM – 2:30 PM',
+          venue: 'Garden Tea Room, Seattle, WA',
+          rsvp: 'RSVP by May 5 • (206) 555-0171',
+          footer: 'Registry details available upon RSVP'
+        }
+      },
+      {
+        id: 'halfsaree',
+        label: 'Half-Saree / Cultural',
+        emoji: '🪷',
+        themeId: 'ivory-terracotta',
+        font: 'classic-serif',
+        border: 'ornate',
+        data: {
+          eyebrow: 'With Blessings of Elders',
+          heading: 'Half-Saree Ceremony',
+          names: 'Ananya Krishnan',
+          subtitle: 'We warmly invite your family to bless our daughter on her auspicious milestone celebration.',
+          date: 'Sunday, August 9, 2026',
+          time: '10:30 AM Ceremony • 12:30 PM Lunch',
+          venue: 'Sri Ganesh Cultural Hall, San Jose, CA',
+          rsvp: 'RSVP: Krishnan Family • (408) 555-0129',
+          footer: 'Traditional Attire Encouraged'
+        }
+      },
+      {
+        id: 'graduation',
+        label: 'Graduation',
+        emoji: '🎓',
+        themeId: 'royal-gold',
+        font: 'classic-serif',
+        border: 'double',
+        data: {
+          eyebrow: 'Class of 2027',
+          heading: 'She Did It!',
+          names: 'Priya Nair, B.S.',
+          subtitle: 'Celebrate years of hard work, late nights, and this proud new chapter ahead.',
+          date: 'Saturday, May 29, 2027',
+          time: '3:00 PM Open House Party',
+          venue: '540 Oakridge Court, Chicago, IL',
+          rsvp: 'RSVP by May 20 • (312) 555-0165',
+          footer: 'Congratulations Graduate!'
+        }
+      },
+      {
+        id: 'diwali',
+        label: 'Diwali / Eid',
+        emoji: '🪔',
+        themeId: 'emerald-champagne',
+        font: 'classic-serif',
+        border: 'ornate',
+        data: {
+          eyebrow: 'Festival of Lights & Joy',
+          heading: 'Warm Festive Wishes',
+          names: 'The Patel & Rao Families',
+          subtitle: 'May this festive season bring peace, prosperity, and bright moments to your home.',
+          date: 'Sunday, November 8, 2026',
+          time: '6:30 PM Sweets, Dinner & Celebration',
+          venue: '102 Lotus Way, Fremont, CA',
+          rsvp: 'RSVP by Nov 1 • (510) 555-0190',
+          footer: 'Festive Traditional Wear Welcomed'
+        }
+      },
+      {
+        id: 'custom',
+        label: 'Custom / Blank',
+        emoji: '✨',
+        themeId: 'winter-frost',
+        font: 'modern-sans',
+        border: 'minimal',
+        data: {
+          eyebrow: 'Special Announcement',
+          heading: 'Your Custom Title',
+          names: 'Your Name / Family',
+          subtitle: 'Write your own custom invitation wording or personal greeting message right here.',
+          date: 'Month Day, Year',
+          time: 'Time of Event',
+          venue: 'Venue Name & City',
+          rsvp: 'Contact / RSVP Details',
+          footer: 'Created with FreeToolsHub'
+        }
+      }
+    ];
+
+    /* =====================================================================
+       3. STATE & DOM HELPERS
+    ===================================================================== */
+    let activeOccasion = OCCASIONS[0];
+    let activeTheme = THEMES[2];
+    let cardMode = 'invite'; // 'invite' | 'greeting'
+    let shimmerEnabled = true;
+    let customHeadingPx = 40;
+    let customNamesPx = 16;
+
+    const cardEl = document.getElementById('invite-card');
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+
+    function showToast(msg, icon = '✨') {
+      document.getElementById('toast-icon').textContent = icon;
+      document.getElementById('toast-text').textContent = msg;
+      toastEl.classList.remove('hidden');
+      toastEl.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.add('hidden');
+        toastEl.classList.remove('flex');
+      }, 2600);
+    }
+
+    function renderOccasionStrip() {
+      const strip = document.getElementById('occasion-strip');
+      strip.innerHTML = '';
+      OCCASIONS.forEach(occ => {
+        const isActive = occ.id === activeOccasion.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `shrink-0 inline-flex items-center gap-1.5 rounded-2xl px-3.5 py-2 text-xs font-semibold transition ${
+          isActive
+            ? 'bg-stone-900 text-white shadow-sm'
+            : 'bg-white text-stone-700 ring-1 ring-stone-200 hover:bg-stone-50'
+        }`;
+        btn.innerHTML = `<span>${occ.emoji}</span><span>${occ.label}</span>`;
+        btn.addEventListener('click', () => loadOccasion(occ.id));
+        strip.appendChild(btn);
+      });
+    }
+
+    function renderThemeGrid() {
+      const grid = document.getElementById('theme-grid');
+      grid.innerHTML = '';
+      THEMES.forEach(theme => {
+        const active = theme.id === activeTheme.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `flex items-center gap-2 rounded-xl border px-2.5 py-2 text-left text-xs font-medium transition ${
+          active
+            ? 'border-indigo-500 bg-indigo-50/70 text-indigo-900 ring-1 ring-indigo-300'
+            : 'border-stone-200 bg-white text-stone-700 hover:bg-stone-50'
+        }`;
+        btn.innerHTML = `
+          <span class="h-4 w-4 shrink-0 rounded-full border border-black/10" style="background:${theme.swatch}"></span>
+          <span class="truncate">${theme.name}</span>
+        `;
+        btn.addEventListener('click', () => applyTheme(theme.id));
+        grid.appendChild(btn);
+      });
+    }
+
+    function applyTheme(themeId) {
+      activeTheme = THEMES.find(t => t.id === themeId) || THEMES[0];
+      Object.entries(activeTheme.vars).forEach(([k, v]) => cardEl.style.setProperty(k, v));
+      document.getElementById('custom-bg-color').value = activeTheme.bgHex;
+      document.getElementById('custom-accent-color').value = activeTheme.accentHex;
+      document.getElementById('custom-text-color').value = activeTheme.textHex;
+      document.getElementById('preview-theme-pill').textContent = activeTheme.name;
+      renderThemeGrid();
+    }
+
+    function applyFontPairing(pair) {
+      const heading = document.getElementById('p-heading');
+      const names = document.getElementById('p-names');
+      const sub = document.getElementById('p-subtitle');
+      if (pair === 'script-serif') {
+        heading.style.fontFamily = "'Great Vibes', cursive";
+        heading.style.fontWeight = '400';
+        names.style.fontFamily = "'Playfair Display', serif";
+        sub.style.fontFamily = "'Plus Jakarta Sans', sans-serif";
+      } else if (pair === 'classic-serif') {
+        heading.style.fontFamily = "'Cinzel', serif";
+        heading.style.fontWeight = '600';
+        names.style.fontFamily = "'Playfair Display', serif";
+        sub.style.fontFamily = "'Playfair Display', serif";
+      } else if (pair === 'modern-sans') {
+        heading.style.fontFamily = "'Plus Jakarta Sans', sans-serif";
+        heading.style.fontWeight = '700';
+        names.style.fontFamily = "'Inter', sans-serif";
+        sub.style.fontFamily = "'Inter', sans-serif";
+      } else {
+        heading.style.fontFamily = "'Poppins', sans-serif";
+        heading.style.fontWeight = '700';
+        names.style.fontFamily = "'Great Vibes', cursive";
+        sub.style.fontFamily = "'Poppins', sans-serif";
+      }
+      heading.style.fontSize = `${customHeadingPx}px`;
+      names.style.fontSize = `${customNamesPx}px`;
+    }
+
+    function applyBorderStyle(style) {
+      const frame = document.getElementById('card-frame');
+      const ornate = document.getElementById('frame-ornate-layer');
+      const dbl = document.getElementById('frame-double-layer');
+      const festive = document.getElementById('frame-festive-layer');
+
+      ornate.classList.add('hidden');
+      dbl.classList.add('hidden');
+      festive.classList.add('hidden');
+      frame.style.borderWidth = '2px';
+
+      if (style === 'ornate') {
+        ornate.classList.remove('hidden');
+      } else if (style === 'double') {
+        dbl.classList.remove('hidden');
+      } else if (style === 'festive') {
+        festive.classList.remove('hidden');
+      } else {
+        frame.style.borderWidth = '1px';
+      }
+    }
+
+    function syncFieldsToPreview() {
+      const map = [
+        ['f-eyebrow', 'p-eyebrow'],
+        ['f-emoji', 'p-emoji'],
+        ['f-heading', 'p-heading'],
+        ['f-names', 'p-names'],
+        ['f-subtitle', 'p-subtitle'],
+        ['f-date', 'p-date'],
+        ['f-time', 'p-time'],
+        ['f-venue', 'p-venue'],
+        ['f-rsvp', 'p-rsvp'],
+        ['f-footer', 'p-footer']
+      ];
+      map.forEach(([inId, prId]) => {
+        document.getElementById(prId).textContent = document.getElementById(inId).value;
+      });
+    }
+
+    function loadOccasion(occId) {
+      activeOccasion = OCCASIONS.find(o => o.id === occId) || OCCASIONS[0];
+      const d = activeOccasion.data;
+      document.getElementById('f-eyebrow').value = d.eyebrow;
+      document.getElementById('f-emoji').value = activeOccasion.emoji;
+      document.getElementById('f-heading').value = d.heading;
+      document.getElementById('f-names').value = d.names;
+      document.getElementById('f-subtitle').value = d.subtitle;
+      document.getElementById('f-date').value = d.date;
+      document.getElementById('f-time').value = d.time;
+      document.getElementById('f-venue').value = d.venue;
+      document.getElementById('f-rsvp').value = d.rsvp;
+      document.getElementById('f-footer').value = d.footer;
+
+      // Show Español tone button for Quinceañera
+      document.getElementById('btn-tone-es').classList.toggle('hidden', !activeOccasion.hasEs);
+
+      document.getElementById('select-font').value = activeOccasion.font;
+      document.getElementById('select-border').value = activeOccasion.border;
+
+      applyTheme(activeOccasion.themeId);
+      applyFontPairing(activeOccasion.font);
+      applyBorderStyle(activeOccasion.border);
+      syncFieldsToPreview();
+      renderOccasionStrip();
+    }
+
+    /* =====================================================================
+       4. EVENT LISTENERS
+    ===================================================================== */
+    // Live text binding
+    ['f-eyebrow', 'f-emoji', 'f-heading', 'f-names', 'f-subtitle', 'f-date', 'f-time', 'f-venue', 'f-rsvp', 'f-footer'].forEach(id => {
+      document.getElementById(id).addEventListener('input', syncFieldsToPreview);
+    });
+
+    // Mode toggle (Invitation vs Greeting Card)
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        cardMode = btn.dataset.mode;
+        document.querySelectorAll('.mode-btn').forEach(b => {
+          const active = b.dataset.mode === cardMode;
+          b.className = active
+            ? 'mode-btn rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-stone-900 shadow-sm transition'
+            : 'mode-btn rounded-lg px-3 py-1.5 text-xs font-medium text-stone-600 transition hover:text-stone-900';
+        });
+        const isInvite = cardMode === 'invite';
+        document.getElementById('invite-only-fields').classList.toggle('hidden', !isInvite);
+        document.getElementById('p-details-box').classList.toggle('hidden', !isInvite);
+        document.getElementById('preview-mode-label').textContent = isInvite
+          ? 'Live Preview • 5:7 Invitation'
+          : 'Live Preview • 5:7 Greeting Card';
+      });
+    });
+
+    // Tone / Language quick wording presets
+    document.querySelectorAll('.tone-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tone = btn.dataset.tone;
+        document.querySelectorAll('.tone-btn').forEach(b => {
+          b.classList.remove('bg-white', 'text-indigo-700', 'shadow-sm', 'ring-1', 'ring-indigo-100', 'font-semibold');
+          b.classList.add('text-stone-600', 'font-medium');
+        });
+        btn.classList.add('bg-white', 'text-indigo-700', 'shadow-sm', 'ring-1', 'ring-indigo-100', 'font-semibold');
+        btn.classList.remove('text-stone-600', 'font-medium');
+
+        if (tone === 'formal') {
+          document.getElementById('f-eyebrow').value = 'You Are Cordially Invited';
+          document.getElementById('f-subtitle').value = 'Your gracious presence is requested as we honor this special occasion.';
+        } else if (tone === 'warm') {
+          document.getElementById('f-eyebrow').value = 'Come Celebrate With Us!';
+          document.getElementById('f-subtitle').value = 'Please join us for food, laughter, and unforgettable memories together!';
+        } else if (tone === 'bilingual') {
+          document.getElementById('f-eyebrow').value = 'Join Us • Acompáñanos';
+          document.getElementById('f-subtitle').value = 'Come celebrate this special day with us • Ven a celebrar este día especial con nosotros.';
+        } else if (tone === 'es') {
+          document.getElementById('f-eyebrow').value = 'Estás Cordialmente Invitado';
+          document.getElementById('f-subtitle').value = 'Con alegría te invitamos a celebrar este día tan especial junto a nuestra familia.';
+        }
+        syncFieldsToPreview();
+      });
+    });
+
+    // Font & Border selectors
+    document.getElementById('select-font').addEventListener('change', e => applyFontPairing(e.target.value));
+    document.getElementById('select-border').addEventListener('change', e => applyBorderStyle(e.target.value));
+
+    // Free-form Title & Name Size Sliders
+    document.getElementById('range-heading-size').addEventListener('input', e => {
+      customHeadingPx = parseInt(e.target.value, 10);
+      document.getElementById('val-heading-size').textContent = `${customHeadingPx}px`;
+      document.getElementById('p-heading').style.fontSize = `${customHeadingPx}px`;
+    });
+    document.getElementById('range-names-size').addEventListener('input', e => {
+      customNamesPx = parseInt(e.target.value, 10);
+      document.getElementById('val-names-size').textContent = `${customNamesPx}px`;
+      document.getElementById('p-names').style.fontSize = `${customNamesPx}px`;
+    });
+
+    // Custom color pickers
+    document.getElementById('custom-bg-color').addEventListener('input', e => {
+      cardEl.style.setProperty('--c-bg', e.target.value);
+      document.getElementById('preview-theme-pill').textContent = 'Custom Colors';
+    });
+    document.getElementById('custom-accent-color').addEventListener('input', e => {
+      cardEl.style.setProperty('--c-accent', e.target.value);
+      cardEl.style.setProperty('--c-border', e.target.value);
+      document.getElementById('preview-theme-pill').textContent = 'Custom Colors';
+    });
+    document.getElementById('custom-text-color').addEventListener('input', e => {
+      cardEl.style.setProperty('--c-text', e.target.value);
+      document.getElementById('preview-theme-pill').textContent = 'Custom Colors';
+    });
+
+    // Shimmer toggle
+    document.getElementById('btn-toggle-shimmer').addEventListener('click', () => {
+      shimmerEnabled = !shimmerEnabled;
+      cardEl.classList.toggle('shimmer-on', shimmerEnabled);
+      document.getElementById('shimmer-status').textContent = shimmerEnabled ? 'On' : 'Off';
+    });
+
+    // Photo frame toggle, shape selector, and local upload
+    const togglePhoto = document.getElementById('toggle-photo');
+    const photoShapeBar = document.getElementById('photo-shape-bar');
+    const photoDropzone = document.getElementById('photo-dropzone');
+    const pPhotoWrap = document.getElementById('p-photo-wrap');
+    const pPhotoInner = document.getElementById('p-photo-inner');
+    const pPhotoImg = document.getElementById('p-photo-img');
+
+    togglePhoto.addEventListener('change', () => {
+      const on = togglePhoto.checked;
+      photoShapeBar.classList.toggle('hidden', !on);
+      photoShapeBar.classList.toggle('flex', on);
+      photoDropzone.classList.toggle('hidden', !on);
+      photoDropzone.classList.toggle('flex', on);
+      pPhotoWrap.classList.toggle('hidden', !on);
+    });
+
+    document.querySelectorAll('.shape-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const shape = btn.dataset.shape;
+        document.querySelectorAll('.shape-btn').forEach(b => {
+          b.className = b.dataset.shape === shape
+            ? 'shape-btn rounded-lg bg-indigo-600 px-2 py-1 text-[11px] font-semibold text-white'
+            : 'shape-btn rounded-lg bg-white px-2 py-1 text-[11px] font-medium text-stone-600 ring-1 ring-stone-200';
+        });
+        pPhotoInner.classList.remove('photo-shape-arch', 'photo-shape-circle', 'photo-shape-rounded', 'h-24', 'w-20', 'w-24', 'sm:h-28', 'sm:w-24');
+        if (shape === 'circle') {
+          pPhotoInner.classList.add('photo-shape-circle', 'h-24', 'w-24');
+          pPhotoWrap.style.borderRadius = '9999px';
+        } else if (shape === 'rounded') {
+          pPhotoInner.classList.add('photo-shape-rounded', 'h-24', 'w-24');
+          pPhotoWrap.style.borderRadius = '20px';
+        } else {
+          pPhotoInner.classList.add('photo-shape-arch', 'h-24', 'w-20', 'sm:h-28', 'sm:w-24');
+          pPhotoWrap.style.borderRadius = '9999px 9999px 16px 16px';
+        }
+      });
+    });
+
+    function handlePhotoFile(file) {
+      if (!file || !file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        pPhotoImg.src = ev.target.result;
+        pPhotoWrap.classList.remove('hidden');
+        showToast('Photo added!', '📸');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    document.getElementById('input-photo').addEventListener('change', e => handlePhotoFile(e.target.files?.[0]));
+    photoDropzone.addEventListener('dragover', e => e.preventDefault());
+    photoDropzone.addEventListener('drop', e => {
+      e.preventDefault();
+      handlePhotoFile(e.dataTransfer?.files?.[0]);
+    });
+    document.getElementById('btn-remove-photo').addEventListener('click', () => {
+      document.getElementById('input-photo').value = '';
+      togglePhoto.checked = false;
+      pPhotoWrap.classList.add('hidden');
+      photoShapeBar.classList.add('hidden');
+      photoDropzone.classList.add('hidden');
+    });
+
+    // Build formatted WhatsApp/SMS caption text
+    function buildShareMessage() {
+      const emoji = document.getElementById('f-emoji').value;
+      const lines = [
+        `${emoji} *${document.getElementById('f-heading').value.toUpperCase()}* ${emoji}`,
+        `${document.getElementById('f-names').value}`,
+        ``,
+        document.getElementById('f-subtitle').value
+      ];
+      if (cardMode === 'invite') {
+        lines.push(
+          ``,
+          `📅 Date: ${document.getElementById('f-date').value}`,
+          `⏰ Time: ${document.getElementById('f-time').value}`,
+          `📍 Venue: ${document.getElementById('f-venue').value}`,
+          `💌 ${document.getElementById('f-rsvp').value}`
+        );
+      }
+      lines.push(``, document.getElementById('f-footer').value);
+      return lines.join('\n');
+    }
+
+    // Helper: copy plain text to clipboard (execCommand fallback for iframe compatibility)
+    function copyPlainText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    // Helper: render card element to a PNG canvas via html2canvas
+    // Fixes cursive text clipping & responsive clamp mismatches by waiting for fonts
+    // and cloning at an exact pixel width with generous vertical line-height.
+    async function renderCardCanvas() {
+      const hadShimmer = cardEl.classList.contains('shimmer-on');
+      cardEl.classList.remove('shimmer-on');
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+      try {
+        const rect = cardEl.getBoundingClientRect();
+        return await html2canvas(cardEl, {
+          scale: 3,
+          useCORS: true,
+          backgroundColor: null,
+          width: Math.round(rect.width),
+          height: Math.round(rect.height),
+          scrollX: 0,
+          scrollY: -window.scrollY,
+          onclone: clonedDoc => {
+            const clonedCard = clonedDoc.getElementById('invite-card');
+            if (!clonedCard) return;
+            clonedCard.classList.remove('shimmer-on');
+            const heading = clonedDoc.getElementById('p-heading');
+            const names = clonedDoc.getElementById('p-names');
+            if (heading) {
+              heading.style.lineHeight = '1.38';
+              heading.style.paddingTop = '6px';
+              heading.style.paddingBottom = '8px';
+              heading.style.overflow = 'visible';
+            }
+            if (names) {
+              names.style.lineHeight = '1.38';
+              names.style.paddingTop = '4px';
+              names.style.paddingBottom = '6px';
+              names.style.overflow = 'visible';
+            }
+          }
+        });
+      } finally {
+        if (hadShimmer) cardEl.classList.add('shimmer-on');
+      }
+    }
+
+    // PRIMARY: Share Card + Message (Web Share API with automatic desktop fallback)
+    document.getElementById('btn-share-card').addEventListener('click', async () => {
+      const btn = document.getElementById('btn-share-card');
+      const prevHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.textContent = 'Preparing Card + Message...';
+
+      const message = buildShareMessage();
+      const fileName = `freetoolshub-${activeOccasion.id}-card.png`;
+
+      try {
+        const canvas = await renderCardCanvas();
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        if (!blob) throw new Error('PNG blob generation failed');
+
+        const file = new File([blob], fileName, { type: 'image/png' });
+
+        // Try native Web Share API with image file + text (works on iOS/Android mobile browsers over HTTPS)
+        if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+          await navigator.share({
+            title: document.getElementById('f-heading').value,
+            text: message,
+            files: [file]
+          });
+          showToast('Shared card + message!', '🎉');
+        } else {
+          // Desktop / unsupported browser fallback: download PNG + copy text to clipboard
+          const link = document.createElement('a');
+          link.download = fileName;
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+          copyPlainText(message);
+          showToast('PNG downloaded & message copied — ready to paste!', '📋');
+        }
+      } catch (err) {
+        // Ignore user cancelling the share sheet
+        if (err && err.name === 'AbortError') {
+          showToast('Share cancelled', 'ℹ️');
+        } else {
+          console.error(err);
+          showToast('Could not share. Try Download PNG + Copy Text.', '⚠️');
+        }
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = prevHtml;
+      }
+    });
+
+    // SECONDARY: High-Res PNG Export
+    document.getElementById('btn-download-png').addEventListener('click', async () => {
+      const btn = document.getElementById('btn-download-png');
+      const prevHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.textContent = 'Generating PNG...';
+
+      try {
+        const canvas = await renderCardCanvas();
+        const link = document.createElement('a');
+        link.download = `freetoolshub-${activeOccasion.id}-card.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast('PNG downloaded — zero watermarks!', '🎉');
+      } catch (err) {
+        console.error(err);
+        showToast('Export failed. Try again.', '⚠️');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = prevHtml;
+      }
+    });
+
+    // TERTIARY: Copy Text Only
+    document.getElementById('btn-copy-whatsapp').addEventListener('click', () => {
+      const ok = copyPlainText(buildShareMessage());
+      if (ok) {
+        showToast('Text copied! Ready for WhatsApp/SMS', '📋');
+      } else {
+        showToast('Unable to copy text', '⚠️');
+      }
+    });
+
+    // Reset button
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      loadOccasion(activeOccasion.id);
+      showToast('Reset to defaults', '↺');
+    });
+
+    // Full-Screen Envelope Reveal Modal
+    const envelopeModal = document.getElementById('envelope-modal');
+    const envelopeSlot = document.getElementById('envelope-card-slot');
+    const envelopeFlap = document.getElementById('envelope-flap');
+
+    document.getElementById('btn-open-envelope').addEventListener('click', () => {
+      envelopeSlot.innerHTML = '';
+      const clone = cardEl.cloneNode(true);
+      clone.id = 'invite-card-envelope-clone';
+      clone.classList.add('animate-card-rise');
+      envelopeSlot.appendChild(clone);
+      envelopeFlap.classList.remove('animate-flap');
+      void envelopeFlap.offsetWidth;
+      envelopeFlap.classList.add('animate-flap');
+      envelopeModal.classList.remove('hidden');
+      envelopeModal.classList.add('flex');
+    });
+
+    document.getElementById('btn-close-envelope').addEventListener('click', () => {
+      envelopeModal.classList.add('hidden');
+      envelopeModal.classList.remove('flex');
+    });
+    envelopeModal.addEventListener('click', e => {
+      if (e.target === envelopeModal) {
+        envelopeModal.classList.add('hidden');
+        envelopeModal.classList.remove('flex');
+      }
+    });
+
+    // All Free Tools Modal
+    const toolsModal = document.getElementById('tools-modal');
+    document.getElementById('btn-tools-modal').addEventListener('click', () => {
+      toolsModal.classList.remove('hidden');
+      toolsModal.classList.add('flex');
+    });
+    document.getElementById('btn-close-tools').addEventListener('click', () => {
+      toolsModal.classList.add('hidden');
+      toolsModal.classList.remove('flex');
+    });
+    toolsModal.addEventListener('click', e => {
+      if (e.target === toolsModal) {
+        toolsModal.classList.add('hidden');
+        toolsModal.classList.remove('flex');
+      }
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        envelopeModal.classList.add('hidden');
+        envelopeModal.classList.remove('flex');
+        toolsModal.classList.add('hidden');
+        toolsModal.classList.remove('flex');
+      }
+    });
+
+    // Initialize App
+    loadOccasion('quinceanera');
+  </script>
+</body>
+</html>
